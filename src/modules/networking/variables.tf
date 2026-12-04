@@ -1,54 +1,59 @@
 variable "rg_prefix" {
-  type        = string
   description = "Prefix for naming resources (e.g., lz-prod)"
+  type        = string
 }
 
 variable "location" {
-  type        = string
   description = "Azure region"
+  type        = string
 }
 
 # Hub Networking
 variable "hub_vnet_address" {
-  type        = string
   description = "CIDR for Hub VNet"
+  type        = string
 }
 
 # Spoke Networking
 variable "spoke_iaas_address" {
-  type        = string
   description = "CIDR for IaaS Spoke"
+  type        = string
 }
 
 variable "spoke_paas_address" {
-  type        = string
   description = "CIDR for PaaS Spoke"
+  type        = string
 }
 
 variable "spoke_micro_address" {
-  type        = string
   description = "CIDR for Microservices Spoke"
+  type        = string
 }
 
 # Resource Group Names
 variable "hub_rg_name" {
-  type = string
+  description = "Name of the Resource Group for the Hub Networking"
+  type        = string
 }
 
 variable "spoke_iaas_rg_name" {
-  type = string
+  description = "Name of the Resource Group for the IaaS Spoke"
+  type        = string
 }
 
 variable "spoke_paas_rg_name" {
-  type = string
+  description = "Name of the Resource Group for the PaaS Spoke"
+  type        = string
 }
 
 variable "spoke_micro_rg_name" {
-  type = string
+  description = "Name of the Resource Group for the Microservices Spoke"
+  type        = string
 }
 
 # Firewall/Gateway Config
 variable "firewall_policy_name" {
-  type    = string
-  default = "fw-policy-01"
+  description = "Name of the Network Security Group/Firewall Policy"
+  type        = string
+  default     = "fw-policy-01"
 }

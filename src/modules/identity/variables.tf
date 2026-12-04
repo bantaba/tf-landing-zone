@@ -1,11 +1,11 @@
 variable "rg_name" {
-  type        = string
   description = "The Resource Group for Identity"
+  type        = string
 }
 
 variable "location" {
-  type        = string
   description = "Azure Region"
+  type        = string
 }
 
 variable "hub_vnet_id" {
@@ -14,16 +14,19 @@ variable "hub_vnet_id" {
 }
 
 variable "vm_name_prefix" {
+  description = "Prefix for naming the domain controller VMs"
   type        = string
   default     = "adds-dc"
 }
 
 variable "vm_size" {
+  description = "Size of the Domain Controller VMs"
   type        = string
   default     = "Standard_DS2_v2"
 }
 
 variable "admin_username" {
+  description = "Admin username for the Domain Controller VMs"
   type        = string
   default     = "admin"
 }
