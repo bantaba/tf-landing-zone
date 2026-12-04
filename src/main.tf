@@ -20,10 +20,14 @@ module "network_hub_spoke" {
   source        = "./modules/networking"
   rg_prefix     = var.resource_group_prefix
   location      = var.location
-  hub_address   = var.hub_vnet_address
-  spoke_address = var.spoke_vnet_address_iaas
   hub_rg_name   = azurerm_resource_group.platform_network.name
-  spoke_rg_name = azurerm_resource_group.workload_iaas.name
+  hub_vnet_address = var.hub_vnet_address
+  spoke_iaas_address = var.spoke_vnet_address_iaas
+  spoke_iaas_rg_name = azurerm_resource_group.workload_iaas.name
+  spoke_micro_address = var.spoke_vnet_address_micro
+  spoke_micro_rg_name = azurerm_resource_group.workload_iaas.name
+  spoke_paas_address = var.spoke_vnet_address_paas
+  spoke_paas_rg_name = azurerm_resource_group.workload_iaas.name
 }
 
 # 4. Call Identity Module (ADDS)

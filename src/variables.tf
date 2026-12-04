@@ -17,3 +17,7 @@ variable "spoke_vnet_address_iaas" {
 variable "spoke_vnet_address_paas" {
   default = "10.2.0.0/16"
 }
+
+variable "spoke_vnet_address_micro" {
+  default = "10.3.0.0/16"
+}
