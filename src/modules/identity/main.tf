@@ -52,7 +52,7 @@ resource "azurerm_network_interface" "dc_primary" {
 
   ip_configuration {
     name                          = "internal"
-    subnet_id                    = var.hub_vnet_id # Note: You'd actually pass a specific Subnet ID here
+    subnet_id                    = var.hub_vnet_id 
     private_ip_address_allocation = "Dynamic"
   }
 }

@@ -5,7 +5,7 @@ resource "azurerm_mssql_server" "sql_server" {
   location                     = var.location
   administrator_login          = "sqladmin"
   administrator_login_password = "TODO"
-  version                      = "TODO:"
+  version                      = "12.0"
 }
 
 resource "azurerm_mssql_database" "db" {

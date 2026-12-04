@@ -3,7 +3,7 @@ variable "resource_group_prefix" {
 }
 
 variable "location" {
-  default = "East US"
+  default = "West US"
 }
 
 variable "hub_vnet_address" {

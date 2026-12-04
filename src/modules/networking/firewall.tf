@@ -2,7 +2,7 @@ resource "azurerm_firewall_policy" "fw_policy" {
   name                = var.firewall_policy_name
   location            = var.location
   resource_group_name = var.hub_rg_name
-  sku                 = "AZFW_POLICY_V1"
+  sku                 = "Basic"
 }
 
 resource "azurerm_firewall" "hub_fw" {

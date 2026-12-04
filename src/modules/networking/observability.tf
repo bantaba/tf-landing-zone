@@ -12,13 +12,13 @@ resource "azurerm_diagnostic_setting" "nsg_flow_logs" {
 
 # --- Firewall Logs ---
 # Sends all Firewall logs to your Platform Log Analytics Workspace
-resource "azurerm_diagnostic_setting" "firewall_logs" {
-  name             = "firewall-logs"
-  enabled_log      = ["AzureFirewallLogs", "ApplicationRuleLog", "NetworkRuleLog"]
-  metric_namespace = "AZURE_FIREWALL"
+# resource "azurerm_diagnostic_setting" "firewall_logs" {
+#   name             = "firewall-logs"
+#   enabled_log      = ["AzureFirewallLogs", "ApplicationRuleLog", "NetworkRuleLog"]
+#   metric_namespace = "AZURE_FIREWALL"
 
-  # Link to your Platform Log Analytics Workspace
-  log_analytics_workspace_id = var.log_analytics_workspace_id
+#   # Link to your Platform Log Analytics Workspace
+#   log_analytics_workspace_id = var.log_analytics_workspace_id
 
-  resource_id = azurerm_firewall.hub_fw.id
-}
+#   resource_id = azurerm_firewall.hub_fw.id
+# }

@@ -53,6 +53,7 @@ module "identity" {
   rg_name  = azurerm_resource_group.platform_identity.name
   location = var.location
   hub_vnet_id = module.network_hub_spoke.hub_vnet_id
+  admin_password = "TODO"
 }
 
 # IaaS Workload
@@ -60,7 +61,7 @@ module "workload_iaas" {
   source         = "./modules/workload-iaas"
   rg_name        = azurerm_resource_group.workload_iaas.name
   location       = var.location
-  subnet_id      = azurerm_subnet.spoke_iaas_internal.id # Reference from networking module
+  subnet_id      = azurerm_subnet.spoke_iaas_internal.id
   vm_name        = "app-server-01"
   vm_size        = "Standard_B2s"
   admin_username = "azureuser"
@@ -72,7 +73,7 @@ module "workload_paas" {
   source    = "./modules/workload-paas"
   rg_name   = azurerm_resource_group.workload_paas.name
   location  = var.location
-  subnet_id = azurerm_subnet.spoke_paas_internal.id
+  subnet_id = module.network_hub_spoke.spoke_paas_vnet_id
   app_name  = "customer-portal"
   db_name   = "portal_db"
 }
@@ -82,6 +83,6 @@ module "workload_micro" {
   source   = "./modules/workload-microservices"
   rg_name  = azurerm_resource_group.workload_micro.name
   location = var.location
-  vnet_id  = module.networking.spoke_micro_vnet_id
+  vnet_id  = module.network_hub_spoke.spoke_micro_vnet_id  #.networking.spoke_micro_vnet_id
   aks_name = "prod-aks-cluster"
 }

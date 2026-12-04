@@ -11,7 +11,7 @@ resource "azurerm_virtual_network_gateway" "vpn_gateway" {
   location            = var.location
   resource_group_name = var.hub_rg_name
   sku                 = "Basic" #VpnGw1
-  type                = "VpnGateway"
+  type                = "Vpn"
 
   active_active = false
   bgp_enabled   = true
