@@ -49,10 +49,9 @@ module "network_hub_spoke" {
 
 # 4. Call Identity Module (ADDS)
 module "identity" {
-  source   = "./modules/platform/identity"
+  source   = "./modules/identity"
   rg_name  = azurerm_resource_group.platform_identity.name
   location = var.location
-  # This is where the output from the networking module is used!
   hub_vnet_id = module.network_hub_spoke.hub_vnet_id
 }
 

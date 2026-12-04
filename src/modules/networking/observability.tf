@@ -3,11 +3,10 @@
 resource "azurerm_diagnostic_setting" "nsg_flow_logs" {
   name               = "nsg-flow-logs"
   enabled_log        = ["FlowLog"]
-  storage_account_id = var.storage_account_id # You'll need to pass a storage account ID for logs
+  storage_account_id = var.storage_account_id 
   metric_namespace   = "NETWORK_SECURITY_GROUPS"
 
   # This links the NSG to the Log Analytics Workspace
-  # (In a real prod env, you'd iterate through all NSGs)
   resource_id = azurerm_network_security_group.spoke_iaas_nsg.id
 }
 
