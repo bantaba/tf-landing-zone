@@ -1,35 +1,54 @@
 variable "rg_prefix" {
-  description = "Prefix for naming resources (e.g., lz-prod)"
   type        = string
+  description = "Prefix for naming resources (e.g., lz-prod)"
 }
 
 variable "location" {
-  description = "Azure region where resources will be deployed"
   type        = string
+  description = "Azure region"
 }
 
-variable "hub_address" {
-  description = "CIDR block for the Hub VNet (e.g., 10.0.0.0/16)"
+# Hub Networking
+variable "hub_vnet_address" {
   type        = string
+  description = "CIDR for Hub VNet"
 }
 
-variable "spoke_address" {
-  description = "CIDR block for the Spoke VNet (e.g., 10.1.0.0/16)"
+# Spoke Networking
+variable "spoke_iaas_address" {
   type        = string
+  description = "CIDR for IaaS Spoke"
 }
 
+variable "spoke_paas_address" {
+  type        = string
+  description = "CIDR for PaaS Spoke"
+}
+
+variable "spoke_micro_address" {
+  type        = string
+  description = "CIDR for Microservices Spoke"
+}
+
+# Resource Group Names
 variable "hub_rg_name" {
-  description = "The name of the Resource Group for the Platform/Hub"
-  type        = string
+  type = string
 }
 
-variable "spoke_rg_name" {
-  description = "The name of the Resource Group for the Workload/Spoke"
-  type        = string
+variable "spoke_iaas_rg_name" {
+  type = string
 }
 
-variable "firewall_ip" {
-  description = "The internal IP of the Azure Firewall (used for UDRs)"
-  type        = string
-  default     = "10.0.0.4"
+variable "spoke_paas_rg_name" {
+  type = string
+}
+
+variable "spoke_micro_rg_name" {
+  type = string
+}
+
+# Firewall/Gateway Config
+variable "firewall_policy_name" {
+  type    = string
+  default = "fw-policy-01"
 }

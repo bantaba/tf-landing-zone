@@ -13,7 +13,7 @@
 13	- Ambiguous requirements → ask before implementing.
 14	- Two valid approaches → state tradeoffs, recommend one.
 15	- Blast radius beyond task → flag before proceeding.
-16	- Violates `terraform-azure.md`/`git-workflow.md` → flag it; don't work around.
+16	- Violates `terraform-azure-instruction.md`/`git-workflow.md` → flag it; don't work around.
 17	
 18	## Module Integrity
 19	- **Variable Declarations:** Every variable referenced in `main.tf` (including those used in modules) must be explicitly declared in `variables.tf`.
@@ -29,7 +29,7 @@
 29	## Communication
 30	- Direct and specific: name file/variable/resource/line.
 31	- Flag breaking changes immediately and prominently.
-32	- Complete pre-task checklist from `terraform-azure.md`; don't skip silently.
+32	- Complete pre-task checklist from `terraform-azure-instruction.md`; don't skip silently.
 33	- Unsafe/uncomplete tasks → say so and explain blockers.
 34	
 35	## Forbidden actions
