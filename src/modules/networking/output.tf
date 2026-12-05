@@ -48,17 +48,3 @@ output "iaas_nsg_id" {
 output "micro_nsg_id" {
   value = azurerm_network_security_group.spoke_micro_nsg.id
 }
-
-
-# NSG Variables
-variable "allow_internal_traffic" {
-  type        = bool
-  description = "Allow internal traffic between spokes"
-  default     = true
-}
-
-# Observability Variables
-variable "log_analytics_workspace_id" {
-  type        = string
-  description = "The ID of the Log Analytics Workspace for Flow Logs"
-}

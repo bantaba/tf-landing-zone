@@ -80,8 +80,6 @@ resource "azurerm_virtual_network_peering" "hub_to_iaas" {
   resource_group_name       = var.hub_rg_name
   remote_virtual_network_id = azurerm_virtual_network.hub.id
   virtual_network_name      = azurerm_virtual_network.hub.name
-  #   remote_virtual_network_name = azurerm_virtual_network.spoke_iaas.name
-  #   remote_subnet_id            = azurerm_subnet.spoke_iaas_internal.id
   allow_virtual_network_access = true
   allow_forwarded_traffic      = true
   allow_gateway_transit        = true
@@ -93,8 +91,6 @@ resource "azurerm_virtual_network_peering" "hub_to_paas" {
   resource_group_name       = var.hub_rg_name
   remote_virtual_network_id = azurerm_virtual_network.hub.id
   virtual_network_name      = azurerm_virtual_network.hub.name
-  #   remote_virtual_network_name = azurerm_virtual_network.spoke_paas.name
-  #   remote_subnet_id            = "NOT_DEFINED_YET" # Add actual subnet ID here
   allow_virtual_network_access = true
   allow_forwarded_traffic      = true
 }

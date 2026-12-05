@@ -50,14 +50,38 @@ resource "azurerm_network_security_group" "spoke_micro_nsg" {
   location            = var.location
   resource_group_name = var.spoke_micro_rg_name
 
-    
-# --- Associations ---
-# resource "azurerm_subnet_network_security_group_association" "iaas_assoc" {
-#   subnet_id                 = azurerm_subnet.spoke_iaas_internal.id
-#   network_security_group_id = azurerm_network_security_group.spoke_iaas_nsg.id
-# }
+  security_rule {
+    name                       = "Allow_IaaS_to_Micro"
+    priority                   = 100
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_range     = "80,443"
+    source_address_prefix      = var.spoke_iaas_address
+    destination_address_prefix = "*"
+  }
 
-# resource "azurerm_subnet_network_security_group_association" "micro_assoc" {
-#   subnet_id                 = azurerm_subnet.spoke_micro_internal.id
-#   network_security_group_id = azurerm_network_security_group.spoke_micro_nsg.id
-# }
+  security_rule {
+    name                       = "Deny_East_West"
+    priority                   = 400
+    direction                  = "Inbound"
+    access                     = "Deny"
+    protocol                   = "*"
+    source_port_range          = "*"
+    destination_port_range     = "*"
+    source_address_prefix      = "*"
+    destination_address_prefix = "*"
+  }
+}
+
+# --- Associations ---
+resource "azurerm_subnet_network_security_group_association" "iaas_assoc" {
+  subnet_id                 = azurerm_subnet.spoke_iaas_internal.id
+  network_security_group_id = azurerm_network_security_group.spoke_iaas_nsg.id
+}
+
+resource "azurerm_subnet_network_security_group_association" "micro_assoc" {
+  subnet_id                 = azurerm_subnet.spoke_micro_internal.id
+  network_security_group_id = azurerm_network_security_group.spoke_micro_nsg.id
+}
