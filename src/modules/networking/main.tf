@@ -50,6 +50,15 @@ resource "azurerm_virtual_network" "spoke_micro" {
   resource_group_name = var.spoke_micro_rg_name
 }
 
+resource "azurerm_subnet" "spoke_iaas_internal" {
+  name                 = "internal"
+  resource_group_name  = var.spoke_iaas_rg_name
+  virtual_network_name = azurerm_virtual_network.spoke_iaas.name
+  address_prefixes     = ["10.1.0.0/24"]
+  route_table_id       = azurerm_route_table.spoke_rt.id
+}
+
+
 # --- ROUTE TABLES (UDR) ---
 # Every spoke must route 0.0.0.0/0 to the Firewall IP
 resource "azurerm_route_table" "spoke_rt" {
@@ -64,15 +73,6 @@ resource "azurerm_route_table" "spoke_rt" {
     next_hop_type          = "VnetLocal" # ["Internet" "None" "VirtualAppliance" "VirtualApplianceEcmp" "VirtualNetworkGateway" "VnetLocal"]
   }
 }
-
-resource "azurerm_subnet" "spoke_iaas_internal" {
-  name                 = "internal"
-  resource_group_name  = var.spoke_iaas_rg_name
-  virtual_network_name = azurerm_virtual_network.spoke_iaas.name
-  address_prefixes     = ["10.1.0.0/24"]
-  route_table_id       = azurerm_route_table.spoke_rt.id
-}
-
 # --- PEERING ---
 # Hub to IaaS Spoke
 resource "azurerm_virtual_network_peering" "hub_to_iaas" {
