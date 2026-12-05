@@ -1,58 +1,87 @@
-# 1. Create Resource Groups for Platform
-resource "azurerm_resource_group" "platform_network" {
-  name     = "${var.resource_group_prefix}-platform-network"
-  location = var.location
+## Create Resource Groups for Platform
+module "platform-rg" {
+  source              = "./modules/resource-group"
+  resource_group_name = var.platform_rg_name
+  location            = var.location
+  tags                = merge(var.default_tags, tomap({ "DeployedOn" = "${formatdate("YYYY-MMM-DD", timestamp())}" }))
 }
 
-resource "azurerm_resource_group" "platform_identity" {
-  name     = "${var.resource_group_prefix}-platform-identity"
-  location = var.location
+## Create Resource Groups for  
+module "workload-rg" {
+  source              = "./modules/resource-group"
+  resource_group_name = var.workload_rg_name
+  location            = var.location
+  tags                = merge(var.default_tags, tomap({ "DeployedOn" = "${formatdate("YYYY-MMM-DD", timestamp())}" }))
 }
 
-resource "azurerm_resource_group" "platform_mgmt" {
-  name     = "${var.resource_group_prefix}-platform-mgmt"
-  location = var.location
+## Call Networking Module
+
+# Create Vnet, subnets, NSG , Routes
+module "network_hub_spoke" {
+  source             = "./modules/connectivity/vnet"
+  rg_prefix          = local.network.vnet_name
+  location           = var.location
+  vnet_tags          = merge(var.default_tags, tomap({ "DeployedOn" = "${formatdate("YYYY-MMM-DD", timestamp())}" }))
+  nsg_tags           = merge(var.default_tags, tomap({ "DeployedOn" = "${formatdate("YYYY-MMM-DD", timestamp())}" }))
+  spoke_iaas_rg_name = module.workload-rg.resource_group_names["iaas"]
+
+  hub_rg_name = module.platform-rg.resource_group_names["network"]
 }
 
-# 2. Create Resource Groups for Workloads
-resource "azurerm_resource_group" "workload_iaas" {
-  name     = "${var.resource_group_prefix}-workload-iaas"
-  location = var.location
+
+
+# module "network_spoke" {
+#   source              = "./modules/connectivity/vnet"
+#   vnet_name           = "${local.network.vnet_name}-spoke-vnet"
+#   location            = var.location
+#   resource_group_name = module.workload-rg.resource_group_names[""] #module.platform-rg.resource_group_names[each.value.resource_group_key]
+#   address_space = var.platform_hub.address_space
+#   vnet_tags           = merge(var.default_tags, tomap({ "DeployedOn" = "${formatdate("YYYY-MMM-DD", timestamp())}" }))
+
+#   subnets = var.platform_hub.subnets
+
+
+# }
+
+/*
+module "vnet" {
+  source = "./modules/connectivity/vnet"
+
+  vnet_configs = local.vnet_configs
+  location     = var.location
+  vnet_tags    = var.default_tags
+
+  # Example of passing subnets for a specific spoke if needed
+  # subnets = {
+  #   "internal" = {
+  #     name           = "internal"
+  #     address_prefix = ["10.0.2.0/24"]
+  #   }
+  # }
 }
 
-resource "azurerm_resource_group" "workload_paas" {
-  name     = "${var.resource_group_prefix}-workload-paas"
-  location = var.location
-}
-
-resource "azurerm_resource_group" "workload_micro" {
-  name     = "${var.resource_group_prefix}-workload_micro"
-  location = var.location
-}
-
-# 3. Call Networking Module
 module "network_hub_spoke" {
   source              = "./modules/networking"
-  rg_prefix           = var.resource_group_prefix
+  rg_prefix           = local.resource_group.main
   location            = var.location
-  hub_rg_name         = azurerm_resource_group.platform_network.name
+  hub_rg_name         = module.platform-rg.resource_group_names["network"] #azurerm_resource_group.platform_network.name
   hub_vnet_address    = var.hub_vnet_address
   spoke_iaas_address  = var.spoke_vnet_address_iaas
-  spoke_iaas_rg_name  = azurerm_resource_group.workload_iaas.name
+  spoke_iaas_rg_name  = module.workload-rg.resource_group_names["iaas"]
   spoke_micro_address = var.spoke_vnet_address_micro
-  spoke_micro_rg_name = azurerm_resource_group.workload_iaas.name
+  spoke_micro_rg_name = module.workload-rg.resource_group_names["micro"]
   spoke_paas_address  = var.spoke_vnet_address_paas
-  spoke_paas_rg_name  = azurerm_resource_group.workload_iaas.name
+  spoke_paas_rg_name  = module.workload-rg.resource_group_names["pass"]
 
-  log_analytics_workspace_id = azurerm_resource_group.platform_mgmt.id
+  # log_analytics_workspace_id = azurerm_resource_group.platform_mgmt.id
 }
 
-# 4. Call Identity Module (ADDS)
+## Call Identity Module (ADDS)
 module "identity" {
-  source   = "./modules/identity"
-  rg_name  = azurerm_resource_group.platform_identity.name
-  location = var.location
-  hub_vnet_id = module.network_hub_spoke.hub_vnet_id
+  source         = "./modules/identity"
+  rg_name        = azurerm_resource_group.platform_identity.name
+  location       = var.location
+  hub_vnet_id    = module.network_hub_spoke.hub_vnet_id
   admin_password = "TODO"
 }
 
@@ -83,6 +112,7 @@ module "workload_micro" {
   source   = "./modules/workload-microservices"
   rg_name  = azurerm_resource_group.workload_micro.name
   location = var.location
-  vnet_id  = module.network_hub_spoke.spoke_micro_vnet_id  #.networking.spoke_micro_vnet_id
+  vnet_id  = module.network_hub_spoke.spoke_micro_vnet_id #.networking.spoke_micro_vnet_id
   aks_name = "prod-aks-cluster"
 }
+*/

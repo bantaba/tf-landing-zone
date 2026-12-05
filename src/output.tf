@@ -1,22 +1,67 @@
-output "platform_rg_ids" {
-  value = {
-    network   = module.rg_platform_network.name
-    identity  = module.rg_platform_identity.name
-    management = module.rg_platform_mgmt.name
-  }
+output "platform_rg_names" {
   description = "A map of the names of the Resource Groups within the Platform Zone."
+  value       = module.platform-rg.resource_group_names
+}
+
+output "platform_rg_ids" {
+  description = "A map of the Resource Group IDs within the Platform Zone."
+  value       = module.platform-rg.resource_group_ids
+}
+
+output "workload_rg_names" {
+  description = "A map of the names of the Resource Groups within the Workload Zone."
+  value       = module.workload-rg.resource_group_names
 }
 
 output "workload_rg_ids" {
-  value = {
-    iaas        = module.rg_workload_iaas.name
-    paas        = module.rg_workload_paas.name
-    microservice = module.rg_workload_micro.name
-  }
-  description = "A map of the names of the Resource Groups within the Workload Zone."
+  description = "A map of the Resource Group IDs within the Workload Zone."
+  value       = module.workload-rg.resource_group_ids
 }
 
-output "hub_vnet_id" {
-  value       = module.networking.hub_vnet_id
-  description = "The Azure Resource ID of the Hub Virtual Network."
+output "network_ids" {
+  description = ""
+  value       = module.network_hub_spoke.network_ids
 }
+
+
+output "subnet_id_list" {
+  description = "The Azure Resource ID of the Hub Virtual Network."
+  value       = module.network_hub_spoke.subnet_ids_list
+}
+
+output "subnet_id_map" {
+  description = "The Azure Resource ID of the Hub Virtual Network."
+  value       = module.network_hub_spoke.subnet_ids_map
+}
+
+output "nsg_names" {
+  description = "The NSG Names"
+  value       = module.network_hub_spoke.nsg_name
+}
+
+output "nsg_id" {
+  description = "The NSG Names"
+  value       = module.network_hub_spoke.nsg_id
+}
+
+output "nsg_rule" {
+  description = "Output NSG Rules info"
+  value       = module.network_hub_spoke.nsg_rule_info
+}
+
+output "nsg_association" {
+  description = "Output NSG Association info"
+  value       = module.network_hub_spoke.nsg_association
+}
+
+output "route_info" {
+  description = "Output Route info"
+  value       = module.network_hub_spoke.route
+}
+
+output "hub_2_iaas_peering" {
+  description = "Output Peering info"
+  value       = module.network_hub_spoke.hub_to_iaas_peering
+}
+
+

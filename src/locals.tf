@@ -18,7 +18,7 @@ locals {
     subnet_app_name       = "${local.prefix}-snet-app"
     subnet_vm_name        = "${local.prefix}-snet-vm"
     subnet_private_endpts = "${local.prefix}-snet-private"
-    nsg_name              = "${local.prefix}-nsg"
+    nsg_name              = "${local.prefix}-"
     pip_name              = "${local.prefix}-pip"
     lb_name               = "${local.prefix}-lb"
   }
