@@ -2,10 +2,10 @@
 resource "azurerm_virtual_network" "vnet" {
   for_each = var.vnet
 
-  name                = each.value.name
+  name                = var.vnet_name
   location            = var.location
-  resource_group_name = each.value.resource_group_name
-  address_space       = each.value.address_space
+  resource_group_name = var.resource_group_name
+  address_space       = var.address_space
   tags                = var.vnet_tags
 }
 
@@ -14,7 +14,7 @@ resource "azurerm_subnet" "subnet" {
 
   name                 = each.value.name
   resource_group_name  = var.resource_group_name
-  virtual_network_name = azurerm_virtual_network.vnet.name
+  virtual_network_name = values(azurerm_virtual_network.vnet)[0].name
   address_prefixes     = each.value.address_prefix
 
 
