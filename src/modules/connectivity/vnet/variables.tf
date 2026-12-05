@@ -1,14 +1,14 @@
-variable "vnet_name" {
-  description = "Name of the network module instance."
+variable "rg_prefix" {
+  description = "Prefix Name of the network module instance."
   type        = string
   nullable    = false
 }
 
 
-variable "resource_group_name" {
-  description = "Name of the Resource Group for the Hub Networking"
-  type        = string
-}
+# variable "resource_group_name" {
+#   description = "Name of the Resource Group for the Hub Networking"
+#   type        = string
+# }
 
 
 variable "location" {
@@ -17,60 +17,82 @@ variable "location" {
   nullable    = false
 }
 
-variable "address_space" {
-  description = "The address space that is used the virtual network. You can supply more than one address space."
-  type = set(string)
-  # default     = ["100.64.0.0/10", "172.16.0.0/12", "192.168.0.0/16"]
-  nullable    = false
-}
+# variable "address_space" {
+#   description = "The address space that is used the virtual network. You can supply more than one address space."
+#   type        = set(string)
+#   # default     = ["100.64.0.0/10", "172.16.0.0/12", "192.168.0.0/16"]
+#   nullable = false
+# }
 
 
-variable "vnet" {
-  description = "value"
-  type = object({
-    resource_group_key = string
-    address_space      = list(string)
+variable "vnets" {
+  description = "All virtual networks (hub + spokes) and their sub‑nets."
+  type = map(object({
+    address_space = set(string)
+    rg_name       = string
     subnets = map(object({
       name           = string
       address_prefix = list(string)
     }))
-  })
-
+  }))
   default = {
-    resource_group_key = "network"
-    address_space      = ["10.0.0.0/16"]
+    # ------------------- Hub -------------------
+    hub = {
+      address_space = ["10.0.0.0/16"] #var.hub_vnet_address
+      rg_name       = "platform-network"
+      subnets = {
+        gateway = {
+          name           = "GatewaySubnet"
+          address_prefix = ["10.0.0.0/26"]
+        }
+        firewall = {
+          name           = "AzureFirewallSubnet"
+          address_prefix = ["10.0.1.0/26"]
+        }
+        internal = {
+          name           = "hub-internal"
+          address_prefix = ["10.0.2.0/24"]
+        }
+      }
+    }
 
-    subnets = {
-      firewall = {
-        name           = "AzureFirewallSubnet"
-        address_prefix = ["10.0.1.0/26"]
+    # ------------------- Spoke IAAS -------------------
+    spoke_iaas = {
+      address_space = ["10.1.0.0/16"] #var.spoke_iaas_address  
+      rg_name       = "workload-iaas" #var.spoke_iaas_rg_name
+      subnets = {
+        internal = {
+          name           = "spoke-iaas-internal"
+          address_prefix = ["10.1.0.0/24"]
+        }
       }
-      gateway = {
-        name           = "GatewaySubnet"
-        address_prefix = ["10.0.0.0/26"]
+    }
+
+    # ------------------- Spoke PAAS -------------------
+    spoke_paas = {
+      address_space = ["10.2.0.0/16"] #var.spoke_paas_address
+      rg_name       = "workload-pass" #var.spoke_paas_rg_name
+      subnets = {
+        internal = {
+          name           = "spoke-paas-internal"
+          address_prefix = ["10.2.0.0/24"]
+        }
       }
-      bastion = {
-        name           = "AzureBastionSubnet"
-        address_prefix = ["10.0.3.0/26"]
-      }
-      internal = {
-        name           = "internal"
-        address_prefix = ["10.0.2.0/24"]
+    }
+
+    # ------------------- Spoke MICRO -------------------
+    spoke_micro = {
+      address_space = ["10.3.0.0/16"]  #var.spoke_micro_address
+      rg_name       = "workload-micro" #var.spoke_micro_rg_name
+      subnets = {
+        internal = {
+          name           = "spoke-micro-internal"
+          address_prefix = ["10.3.0.0/24"]
+        }
       }
     }
   }
 }
-
-
-variable "subnets" {
-  description = ""
-  type = map(object({
-    name           = string
-    address_prefix = list(string)
-  }))
-  nullable = false
-}
-
 variable "vnet_tags" {
   description = " A mapping of tags to assign to the resource."
   type        = map(string)

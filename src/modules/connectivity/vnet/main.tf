@@ -1,21 +1,35 @@
+locals {
+  # This builds a flat map of subnets that the resource can easily loop over
+  all_subnets = merge([
+    for vnet_key, vnet in var.vnets : {
+      for subnet_key, subnet in vnet.subnets :
+      "${vnet_key}_${subnet_key}" => {
+        vnet_name = azurerm_virtual_network.vnet[vnet_key].name
+        rg_name   = vnet.rg_name
+        name      = subnet.name
+        prefixes  = subnet.address_prefix
+      }
+    }
+  ]...)
+}
 
 resource "azurerm_virtual_network" "vnet" {
-  for_each = var.vnet
+  for_each = var.vnets
 
-  name                = var.vnet_name
+  name                = "${var.rg_prefix}-${each.key}-vnet"
   location            = var.location
-  resource_group_name = var.resource_group_name
-  address_space       = var.address_space
+  resource_group_name = each.value.rg_name
+  address_space       = each.value.address_space
   tags                = var.vnet_tags
 }
 
 resource "azurerm_subnet" "subnet" {
-  for_each = var.subnets
+  for_each = local.all_subnets
 
   name                 = each.value.name
-  resource_group_name  = var.resource_group_name
-  virtual_network_name = values(azurerm_virtual_network.vnet)[0].name
-  address_prefixes     = each.value.address_prefix
+  resource_group_name  = each.value.rg_name
+  virtual_network_name = each.value.vnet_name
+  address_prefixes     = each.value.prefixes
 
 
   #   resource_group_name  = var.vnets[each.value.vnet_key].resource_group_name
