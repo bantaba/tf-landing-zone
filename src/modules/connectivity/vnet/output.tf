@@ -18,10 +18,20 @@ output "subnet_ids_set" {
 }
 
 ## NSG Output
-# output "nsg_name" {
-#   value = azurerm_network_security_group.nsg.name
-# }
+output "nsg_name" {
+  value = [for nsg in azurerm_network_security_group.nsg : nsg.name]
+}
 
-# output "nsg_id" {
-#   value = azurerm_network_security_group.nsg.id
-# }
+output "nsg_id" {
+  value = [for nsg in azurerm_network_security_group.nsg : nsg.id]
+}
+
+output "nsg_rule_info" {
+  description = "Output nsg rule info"
+  value       = values(azurerm_network_security_rule.nsg_rules)
+}
+
+output "nsg_association" {
+  description = "Ouput nsg association info"
+  value       = values(azurerm_subnet_network_security_group_association.nsg_assoc)
+}

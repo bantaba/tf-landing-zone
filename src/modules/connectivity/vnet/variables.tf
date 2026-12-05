@@ -113,37 +113,67 @@ variable "vnet_configs" {
   }
 }
 
-/*
-# NSG Variables
-variable "nsg_name" {
-  type        = string
-  nullable    = true
-  description = "Specifies the name of the network security group."
-}
 
-# variable "resource_group_name" {
-#   type        = string
-#   nullable    = true
-#   description = ""
-# }
+# NSG Variables
+variable "nsg_topology" {
+  description = "Map of NSGs to create and associate"
+  type = map(object({
+    name    = string
+    rg_name = string
+    # subnet_id = string
+  }))
+  default = {
+    iaas = {
+      name    = "nsg-iaas-internal"
+      rg_name = "workload-iaas"
+      #   subnet_id = "/subscriptions/.../subnets/iaas-subnet"
+    },
+    micro = {
+      name    = "nsg-micro-internal"
+      rg_name = "workload-micro"
+      #   subnet_id = "/subscriptions/.../subnets/micro-subnet"
+    },
+    paas = {
+      name    = "nsg-pass-internal"
+      rg_name = "workload-pass"
+      #   subnet_id = "/subscriptions/.../subnets/db-subnet"
+    },
+    hub = {
+      name    = "nsg-hub-internal"
+      rg_name = "platform-network"
+      #   subnet_id = "/subscriptions/.../subnets/db-subnet"
+    }
+  }
+}
 
 variable "nsg_tags" {
+  description = ""
   type        = map(string)
   nullable    = true
-  description = ""
 }
 
-variable "subnet_ids" {
-  type        = set(string)
-  nullable    = true
-  description = " ID of the Subnet to be associated with the NSG."
+locals {
+  nsg_rules = csvdecode(file("${path.module}/nsg_rules.csv"))
+
 }
 
+locals {
+  # This builds a flat map of subnets that the resource can easily loop over
+  all_subnets = merge([
+    for vnet_key, vnet in var.vnets : {
+      for subnet_key, subnet in vnet.subnets :
+      "${vnet_key}_${subnet_key}" => {
+        vnet_name = azurerm_virtual_network.vnet[vnet_key].name
+        rg_name   = vnet.rg_name
+        name      = subnet.name
+        prefixes  = subnet.address_prefix
+      }
+    }
+  ]...)
+}
+
+/*
 */
-# locals {
-#   nsg_rules = csvdecode(file("${path.module}/nsg_rules.csv"))
-
-# }
 
 /*
 TODO: implement later
@@ -158,5 +188,9 @@ variable "networks" {
     }))
   }))
 }
-
+variable "nsg_rules_csv_path" {
+  type        = string
+  description = "Path to the CSV file containing rules"
+  default     = "nsg_rules.csv"
+}
 */
