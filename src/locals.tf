@@ -122,17 +122,17 @@ locals {
 
   # Map root variables to the vnet module's expected configuration
   vnet_configs = {
-    hub         = {
+    hub = {
       name           = "hub-vnet"
       address_space  = [var.hub_vnet_address]
       resource_group = var.platform_rg_name["network"]
     }
-    spoke-iaas  = {
+    spoke-iaas = {
       name           = "iaas-vnet"
       address_space  = [var.spoke_vnet_address_iaas]
       resource_group = var.workload_rg_name["iaas"]
     }
-    spoke-paas  = {
+    spoke-paas = {
       name           = "paas-vnet"
       address_space  = [var.spoke_vnet_address_paas]
       resource_group = var.workload_rg_name["paas"]
