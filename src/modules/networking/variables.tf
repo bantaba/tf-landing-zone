@@ -57,3 +57,20 @@ variable "firewall_policy_name" {
   type        = string
   default     = "fw-policy-01"
 }
+
+
+
+
+# NSG Variables
+variable "allow_internal_traffic" {
+  type        = bool
+  description = "Allow internal traffic between spokes"
+  default     = true
+}
+
+#TODO: modularize to mgmt module
+# Observability Variables
+# variable "log_analytics_workspace_id" {
+#   type        = string
+#   description = "The ID of the Log Analytics Workspace for Flow Logs"
+# }

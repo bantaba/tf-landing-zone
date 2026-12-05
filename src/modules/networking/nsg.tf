@@ -76,12 +76,12 @@ resource "azurerm_network_security_group" "spoke_micro_nsg" {
 }
 
 # --- Associations ---
-resource "azurerm_subnet_network_security_group_association" "iaas_assoc" {
-  subnet_id                 = azurerm_subnet.spoke_iaas_internal.id
-  network_security_group_id = azurerm_network_security_group.spoke_iaas_nsg.id
-}
+# resource "azurerm_subnet_network_security_group_association" "iaas_assoc" {
+#   subnet_id                 = azurerm_subnet.spoke_iaas_internal.id
+#   network_security_group_id = azurerm_network_security_group.spoke_iaas_nsg.id
+# }
 
-resource "azurerm_subnet_network_security_group_association" "micro_assoc" {
-  subnet_id                 = azurerm_subnet.spoke_micro_internal.id
-  network_security_group_id = azurerm_network_security_group.spoke_micro_nsg.id
-}
+# resource "azurerm_subnet_network_security_group_association" "micro_assoc" {
+#   subnet_id                 = azurerm_subnet.spoke_micro_internal.id
+#   network_security_group_id = azurerm_network_security_group.spoke_micro_nsg.id
+# }

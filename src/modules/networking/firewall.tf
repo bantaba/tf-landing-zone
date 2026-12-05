@@ -9,7 +9,7 @@ resource "azurerm_firewall" "hub_fw" {
   name                = "${var.rg_prefix}-fw"
   location            = var.location
   resource_group_name = var.hub_rg_name
-  sku_name            = "AZFW"
+  sku_name            = "AZFW_Hub" #["AZFW_Hub" "AZFW_VNet"]
   sku_tier            = "Basic"
   #   gateway_ip_address = "10.0.1.4"
 

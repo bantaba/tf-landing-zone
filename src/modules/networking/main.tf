@@ -60,7 +60,8 @@ resource "azurerm_route_table" "spoke_rt" {
   route {
     name                   = "to-firewall"
     address_prefix         = "0.0.0.0/0"
-    next_hop_in_ip_address = "10.0.1.4" # The IP of the Azure Firewall
+    next_hop_in_ip_address = "10.0.1.4"  # The IP of the Azure Firewall
+    next_hop_type          = "VnetLocal" # ["Internet" "None" "VirtualAppliance" "VirtualApplianceEcmp" "VirtualNetworkGateway" "VnetLocal"]
   }
 }
 
