@@ -4,26 +4,11 @@ variable "rg_prefix" {
   nullable    = false
 }
 
-
-# variable "resource_group_name" {
-#   description = "Name of the Resource Group for the Hub Networking"
-#   type        = string
-# }
-
-
 variable "location" {
   description = "location of resource"
   type        = string
   nullable    = false
 }
-
-# variable "address_space" {
-#   description = "The address space that is used the virtual network. You can supply more than one address space."
-#   type        = set(string)
-#   # default     = ["100.64.0.0/10", "172.16.0.0/12", "192.168.0.0/16"]
-#   nullable = false
-# }
-
 
 variable "vnets" {
   description = "All virtual networks (hub + spokes) and their sub‑nets."
@@ -49,9 +34,14 @@ variable "vnets" {
           name           = "AzureFirewallSubnet"
           address_prefix = ["10.0.1.0/26"]
         }
+        bastion = {
+          name           = "AzureBastionSubnet"
+          address_prefix = ["10.0.2.0/26"]
+        }
+
         internal = {
           name           = "hub-internal"
-          address_prefix = ["10.0.2.0/24"]
+          address_prefix = ["10.0.3.0/24"]
         }
       }
     }
@@ -98,6 +88,12 @@ variable "vnet_tags" {
   type        = map(string)
 }
 
+
+variable "bastion_tags" {
+  description = " A mapping of tags to assign to the resource."
+  type        = map(string)
+}
+
 variable "vnet_configs" {
   description = "Map of VNet configurations"
   type = map(object({
@@ -126,22 +122,18 @@ variable "nsg_topology" {
     iaas = {
       name    = "nsg-iaas-internal"
       rg_name = "workload-iaas"
-      #   subnet_id = "/subscriptions/.../subnets/iaas-subnet"
     },
     micro = {
       name    = "nsg-micro-internal"
       rg_name = "workload-micro"
-      #   subnet_id = "/subscriptions/.../subnets/micro-subnet"
     },
     paas = {
       name    = "nsg-pass-internal"
       rg_name = "workload-pass"
-      #   subnet_id = "/subscriptions/.../subnets/db-subnet"
     },
     hub = {
       name    = "nsg-hub-internal"
       rg_name = "platform-network"
-      #   subnet_id = "/subscriptions/.../subnets/db-subnet"
     }
   }
 }
@@ -150,6 +142,39 @@ variable "nsg_tags" {
   description = ""
   type        = map(string)
   nullable    = true
+}
+
+
+# Route(s)
+
+
+variable "spoke_iaas_rg_name" {
+  description = "Name of the Resource Group for the IaaS Spoke"
+  type        = string
+}
+
+variable "route-name" {
+  description = ""
+  type        = string
+  default     = "to-firewall"
+}
+
+variable "address_prefix" {
+  description = ""
+  type        = string
+  default     = "0.0.0.0/0"
+}
+
+variable "next_hop_in_ip_address" {
+  description = ""
+  type        = string
+  default     = "10.0.1.4"
+}
+
+variable "next_hop_type" {
+  description = " [\"Internet\" \"None\" \"VirtualAppliance\" \"VirtualApplianceEcmp\" \"VirtualNetworkGateway\" \"VnetLocal\"]"
+  type        = string
+  default     = "VnetLocal"
 }
 
 locals {

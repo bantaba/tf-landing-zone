@@ -35,3 +35,8 @@ output "nsg_association" {
   description = "Ouput nsg association info"
   value       = values(azurerm_subnet_network_security_group_association.nsg_assoc)
 }
+
+output "route" {
+  description = "Ouput route info"
+  value       = values(azurerm_route_table.spoke_rt)
+}

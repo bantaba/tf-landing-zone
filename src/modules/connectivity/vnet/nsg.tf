@@ -12,7 +12,7 @@ resource "azurerm_subnet_network_security_group_association" "nsg_assoc" {
   for_each = {
     for key, subnet in azurerm_subnet.subnet :
     key => subnet
-    if (
+    if(
       !contains(
         ["AzureBastionSubnet", "AzureFirewallSubnet", "GatewaySubnet"],
         subnet.name
