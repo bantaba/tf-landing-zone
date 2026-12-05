@@ -11,7 +11,7 @@ locals {
 
   # Network bucket (IaaS foundation)
   network = {
-    vnet_name             = "${local.prefix}-vnet"
+    vnet_name             = "${local.prefix}"
     netmgr_name           = "${local.prefix}-netmgr"
     nwmgr_ng              = "${local.prefix}-nwmgr_ng"
     nwmgr_cc              = "${local.prefix}-nwmgr_cc"
@@ -118,5 +118,29 @@ locals {
 
     "Security Admin"  = "fb1c8493-542b-48eb-b624-b4c8fea62acd"
     "Security Reader" = "39bc4728-0917-49c7-9d2c-d95423bc2eb4"
+  }
+
+  # Map root variables to the vnet module's expected configuration
+  vnet_configs = {
+    hub         = {
+      name           = "hub-vnet"
+      address_space  = [var.hub_vnet_address]
+      resource_group = var.platform_rg_name["network"]
+    }
+    spoke-iaas  = {
+      name           = "iaas-vnet"
+      address_space  = [var.spoke_vnet_address_iaas]
+      resource_group = var.workload_rg_name["iaas"]
+    }
+    spoke-paas  = {
+      name           = "paas-vnet"
+      address_space  = [var.spoke_vnet_address_paas]
+      resource_group = var.workload_rg_name["paas"]
+    }
+    spoke-micro = {
+      name           = "micro-vnet"
+      address_space  = [var.spoke_vnet_address_micro]
+      resource_group = var.workload_rg_name["micro"]
+    }
   }
 }
