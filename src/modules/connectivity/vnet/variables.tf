@@ -89,11 +89,6 @@ variable "vnet_tags" {
 }
 
 
-variable "bastion_tags" {
-  description = " A mapping of tags to assign to the resource."
-  type        = map(string)
-}
-
 variable "vnet_configs" {
   description = "Map of VNet configurations"
   type = map(object({
@@ -145,8 +140,11 @@ variable "nsg_tags" {
 }
 
 
-# Route(s)
-
+# Route(s) & Peering
+variable "hub_rg_name" {
+  description = "Name of the Resource Group for the Hub Networking"
+  type        = string
+}
 
 variable "spoke_iaas_rg_name" {
   description = "Name of the Resource Group for the IaaS Spoke"
