@@ -95,6 +95,7 @@ variable "vnet_configs" {
     name           = string
     address_space  = list(string)
     resource_group = string
+    # tags = optional(map(string))  # blank --> null
   }))
   default = {
     hub         = { name = "hub-vnet", address_space = ["10.0.0.0/16"], resource_group = "platform-network" }
@@ -102,6 +103,10 @@ variable "vnet_configs" {
     spoke-paas  = { name = "paas-vnet", address_space = ["10.2.0.0/16"], resource_group = "workload-paas" }
     spoke-micro = { name = "micro-vnet", address_space = ["10.3.0.0/16"], resource_group = "workload-micro" }
   }
+  # validation {
+  #   condition     = can(cidrnetmask(var.vnet_configs.address_space))
+  #   error_message = "Must be a valid CIDR, like 10.0.1.0/24."
+  # }
 }
 
 

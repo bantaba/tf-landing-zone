@@ -76,10 +76,10 @@ resource "azurerm_route_table" "spoke_rt" {
 # --- PEERING ---
 # Hub to IaaS Spoke
 resource "azurerm_virtual_network_peering" "hub_to_iaas" {
-  name                      = "hub-to-iaas"
-  resource_group_name       = var.hub_rg_name
-  remote_virtual_network_id = azurerm_virtual_network.hub.id
-  virtual_network_name      = azurerm_virtual_network.hub.name
+  name                         = "hub-to-iaas"
+  resource_group_name          = var.hub_rg_name
+  remote_virtual_network_id    = azurerm_virtual_network.hub.id
+  virtual_network_name         = azurerm_virtual_network.hub.name
   allow_virtual_network_access = true
   allow_forwarded_traffic      = true
   allow_gateway_transit        = true
@@ -87,10 +87,10 @@ resource "azurerm_virtual_network_peering" "hub_to_iaas" {
 
 # Hub to PaaS Spoke
 resource "azurerm_virtual_network_peering" "hub_to_paas" {
-  name                      = "hub-to-paas"
-  resource_group_name       = var.hub_rg_name
-  remote_virtual_network_id = azurerm_virtual_network.hub.id
-  virtual_network_name      = azurerm_virtual_network.hub.name
+  name                         = "hub-to-paas"
+  resource_group_name          = var.hub_rg_name
+  remote_virtual_network_id    = azurerm_virtual_network.hub.id
+  virtual_network_name         = azurerm_virtual_network.hub.name
   allow_virtual_network_access = true
   allow_forwarded_traffic      = true
 }
