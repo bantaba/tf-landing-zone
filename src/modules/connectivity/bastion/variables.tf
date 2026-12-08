@@ -1,28 +1,28 @@
 # Bastion Public IP
 variable "pip_sku" {
   description = "The SKU of the Public IP.  Possible values are Basic, Standard, and StandardV2. Defaults to Standard"
-  type = string
-  default = "Basic"
+  type        = string
+  default     = "Basic"
 }
 
 variable "bastion_pip_name" {
   description = "Specifies the Public IP name. "
-  type = string
+  type        = string
 }
 
 variable "bastion_nic_name" {
   description = "Specifies the name of the Network Interface. "
-  type = string
+  type        = string
 }
 
 variable "pip_sku" {
   description = "The SKU of the Public IP.  Possible values are Basic, Standard, and StandardV2. Defaults to Standard"
-  type = string
-  default = "Basic"
+  type        = string
+  default     = "Basic"
 }
 
 variable "bastion_name" { #The name must begin with a letter or number, end with a letter, number or underscore, and may contain only letters, numbers, underscores, periods, or hyphens.
-  
+
   description = "Specifies the name of the Bastion Host."
   type        = string
   default     = "ibastionDev"

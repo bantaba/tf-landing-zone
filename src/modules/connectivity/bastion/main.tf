@@ -4,7 +4,7 @@ resource "azurerm_public_ip" "bastion_pip" {
   location            = var.location
   resource_group_name = var.rg_name
   allocation_method   = "Static"
-  sku                 = var.pip_sku 
+  sku                 = var.pip_sku
 }
 
 # Network Interface for Bastion
