@@ -15,7 +15,6 @@ output "network_ids" {
   value       = values(azurerm_virtual_network.vnet)
 }
 
-
 # To get a unique Set (removes duplicates, though subnet IDs are always unique):
 output "subnet_ids_set" {
   description = "Output as set"
@@ -50,3 +49,30 @@ output "hub_to_iaas_peering" {
   description = "Ouput peering info"
   value       = values(azurerm_virtual_network_peering.hub_to_iaas)
 }
+
+/*
+output "hub_vnet_id" {
+  description = "The ID of the hub virtual network"
+  value       = azurerm_virtual_network.vnet["network"].id
+}
+
+output "spoke_iaas_vnet_id" {
+  description = "The ID of the spoke IAAS virtual network"
+  value       = azurerm_virtual_network.vnet["spoke_iaas"].id
+}
+
+output "spoke_paas_vnet_id" {
+  description = "The ID of the spoke PAAS virtual network"
+  value       = azurerm_virtual_network.vnet["spoke_paas"].id
+}
+
+output "spoke_micro_vnet_id" {
+  description = "The ID of the spoke MICRO virtual network"
+  value       = azurerm_virtual_network.vnet["spoke_micro"].id
+}
+
+output "hub_rg_name" {
+  description = "Name of the Resource Group for the Hub Networking"
+  value       = var.hub_rg_name
+}
+*/

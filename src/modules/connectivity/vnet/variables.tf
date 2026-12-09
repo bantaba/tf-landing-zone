@@ -10,11 +10,16 @@ variable "location" {
   nullable    = false
 }
 
+variable "vnet_tags" {
+  description = " A mapping of tags to assign to the resource."
+  type        = map(string)
+}
+
 variable "vnets" {
-  description = "All virtual networks (hub + spokes) and their sub‑nets."
+  description = "Map of VNet configurations"
   type = map(object({
-    address_space = set(string)
     rg_name       = string
+    address_space = list(string)
     subnets = map(object({
       name           = string
       address_prefix = list(string)
@@ -83,11 +88,6 @@ variable "vnets" {
     }
   }
 }
-variable "vnet_tags" {
-  description = " A mapping of tags to assign to the resource."
-  type        = map(string)
-}
-
 
 variable "vnet_configs" {
   description = "Map of VNet configurations"
@@ -95,20 +95,14 @@ variable "vnet_configs" {
     name           = string
     address_space  = list(string)
     resource_group = string
-    # tags = optional(map(string))  # blank --> null
   }))
   default = {
     hub         = { name = "hub-vnet", address_space = ["10.0.0.0/16"], resource_group = "platform-network" }
     spoke-iaas  = { name = "iaas-vnet", address_space = ["10.1.0.0/16"], resource_group = "workload-iaas" }
     spoke-paas  = { name = "paas-vnet", address_space = ["10.2.0.0/16"], resource_group = "workload-paas" }
-    spoke-micro = { name = "micro-vnet", address_space = ["10.3.0.0/16"], resource_group = "workload-micro" }
+    spoke_micro = { name = "micro-vnet", address_space = ["10.3.0.0/16"], resource_group = "workload-micro" }
   }
-  # validation {
-  #   condition     = can(cidrnetmask(var.vnet_configs.address_space))
-  #   error_message = "Must be a valid CIDR, like 10.0.1.0/24."
-  # }
 }
-
 
 # NSG Variables
 variable "nsg_topology" {
@@ -116,7 +110,6 @@ variable "nsg_topology" {
   type = map(object({
     name    = string
     rg_name = string
-    # subnet_id = string
   }))
   default = {
     iaas = {
@@ -143,7 +136,6 @@ variable "nsg_tags" {
   type        = map(string)
   nullable    = true
 }
-
 
 # Route(s) & Peering
 variable "hub_rg_name" {
@@ -180,9 +172,13 @@ variable "next_hop_type" {
   default     = "VnetLocal"
 }
 
+variable "private_dns_zone_id" {
+  description = "The ID of the private DNS zone"
+  type        = string
+}
+
 locals {
   nsg_rules = csvdecode(file("${path.module}/nsg_rules.csv"))
-
 }
 
 locals {
@@ -199,26 +195,3 @@ locals {
     }
   ]...)
 }
-
-/*
-*/
-
-/*
-TODO: implement later
-variable "networks" {
-  type = map(object({
-    resource_group_key = string
-    address_space      = list(string)
-
-    subnets = map(object({
-      name           = string
-      address_prefix = list(string)
-    }))
-  }))
-}
-variable "nsg_rules_csv_path" {
-  type        = string
-  description = "Path to the CSV file containing rules"
-  default     = "nsg_rules.csv"
-}
-*/
