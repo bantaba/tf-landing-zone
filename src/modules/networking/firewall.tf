@@ -10,7 +10,7 @@ resource "azurerm_firewall" "hub_fw" {
   location            = var.location
   resource_group_name = var.hub_rg_name
   sku_name            = "AZFW_Hub" #Possible Values: ["AZFW_Hub" "AZFW_VNet"]
-  sku_tier            = "Basic" #Possible Values:  Premium, Standard, Basic
+  sku_tier            = "Basic"    #Possible Values:  Premium, Standard, Basic
   #   gateway_ip_address = "10.0.1.4"
 
 
@@ -18,8 +18,8 @@ resource "azurerm_firewall" "hub_fw" {
 
   # tags = var.tags
   ip_configuration {
-    name = ""
+    name                 = ""
     public_ip_address_id = ""
-    subnet_id = ""
+    subnet_id            = ""
   }
 }

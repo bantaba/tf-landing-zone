@@ -31,7 +31,7 @@ resource "azurerm_firewall_policy" "this" {
   name                = "${var.name}-policy"
   location            = var.location
   resource_group_name = var.resource_group_name
-#   sku_tier            = var.sku_tier # policy SKU must match firewall SKU
+  #   sku_tier            = var.sku_tier # policy SKU must match firewall SKU
 
   # Basic doesn't support Deny — fail safe to Alert rather than break the plan
   threat_intelligence_mode = (var.sku_tier == "Basic" && var.threat_intelligence_mode == "Deny") ? "Alert" : var.threat_intelligence_mode

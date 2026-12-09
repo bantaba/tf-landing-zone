@@ -12,7 +12,8 @@ variable "dns_zone_name" {
 variable "vnet_links" {
   description = "A map of virtual network links to create"
   type = map(object({
-    virtual_network_id = string
+    virtual_network_id  = string
+    private_endpoint_id = string
   }))
   default = {}
 }
