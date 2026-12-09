@@ -16,25 +16,26 @@ module "workload-rg" {
 
 ## Call Networking Module
 module "network_hub_spoke" {
-  source             = "./modules/connectivity/vnet"
-  rg_prefix          = local.network.vnet_name
-  location           = var.location
-  vnet_tags          = merge(var.default_tags, tomap({ "DeployedOn" = "${formatdate("YYYY-MMM-DD", timestamp())}" }))
-  nsg_tags           = merge(var.default_tags, tomap({ "DeployedOn" = "${formatdate("YYYY-MMM-DD", timestamp())}" }))
-  spoke_iaas_rg_name = module.workload-rg.resource_group_names["iaas"]
-  hub_rg_name        = module.platform-rg.resource_group_names["network"]
+  source              = "./modules/connectivity/vnet"
+  rg_prefix           = local.network.vnet_name
+  location            = var.location
+  vnet_tags           = merge(var.default_tags, tomap({ "DeployedOn" = "${formatdate("YYYY-MMM-DD", timestamp())}" }))
+  nsg_tags            = merge(var.default_tags, tomap({ "DeployedOn" = "${formatdate("YYYY-MMM-DD", timestamp())}" }))
+  spoke_iaas_rg_name  = module.workload-rg.resource_group_names["iaas"]
+  hub_rg_name         = module.platform-rg.resource_group_names["network"]
+  private_dns_zone_id = module.dns.dns_zone_id
 }
 
 module "dns" {
   source           = "./modules/connectivity/dns"
   hub_rg_name      = module.platform-rg.resource_group_names["network"]
   dns_zone_rg_name = module.platform-rg.resource_group_names["network"]
-  vnet_links = {
-    hub         = { virtual_network_id = module.network_hub_spoke.subnet_ids_map["hub_internal"] }
-    spoke_iaas  = { virtual_network_id = module.network_hub_spoke.subnet_ids_map["spoke_iaas_internal"] }  # spoke_iaas  = { virtual_network_id = module.network_hub_spoke.spoke_iaas_vnet_id }
-    spoke_paas  = { virtual_network_id = module.network_hub_spoke.subnet_ids_map["spoke_paas_internal"] }
-    spoke_micro = { virtual_network_id = module.network_hub_spoke.subnet_ids_map["spoke_micro_internal"] }
-  }
+  # vnet_links = {
+  #   hub         = { virtual_network_id = module.network_hub_spoke.subnet_ids_map["hub_internal"], private_endpoint_id = module.network_hub_spoke.private_endpoint_ids_map["hub"] }
+  #   spoke_iaas  = { virtual_network_id = module.network_hub_spoke.subnet_ids_map["spoke_iaas_internal"], private_endpoint_id = module.network_hub_spoke.private_endpoint_ids_map["spoke-iaas"] }
+  #   spoke_paas  = { virtual_network_id = module.network_hub_spoke.subnet_ids_map["spoke_paas_internal"], private_endpoint_id = module.network_hub_spoke.private_endpoint_ids_map["spoke-paas"] }
+  #   spoke_micro = { virtual_network_id = module.network_hub_spoke.subnet_ids_map["spoke_micro_internal"], private_endpoint_id = module.network_hub_spoke.private_endpoint_ids_map["spoke-micro"] }
+  # }
   tags = var.default_tags
 }
 /*
