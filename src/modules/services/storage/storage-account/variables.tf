@@ -12,7 +12,6 @@ variable "storage_account_name" {
 variable "sa_location" {
   description = "Location where the resources will be created. Must be a valid Azure region."
   type        = string
-  default     = "westUS2"
   nullable    = false
 }
 

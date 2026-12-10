@@ -11,8 +11,7 @@ resource "azurerm_mssql_server" "sql_server" {
 resource "azurerm_mssql_database" "db" {
   name      = var.db_name
   server_id = azurerm_mssql_server.sql_server.id
-  #   resource_group_name = var.rg_name
-  sku_name = "S0"
+  sku_name  = "S0"
 }
 
 # Web App (PaaS)
@@ -37,10 +36,11 @@ resource "azurerm_service_plan" "plan" {
 
 # Private Endpoint for SQL (Security)
 resource "azurerm_private_endpoint" "sql_pe" {
-  name                = "${var.app_name}-sql-pe"
-  location            = var.location
-  resource_group_name = var.rg_name
-  subnet_id           = var.subnet_id
+  name                           = "${var.app_name}-sql-pe"
+  location                       = var.location
+  resource_group_name            = var.rg_name
+  subnet_id                      = var.subnet_id
+  private_connection_resource_id = var.private_connection_resource_id
   private_service_connection {
     name                 = "sql-privatelink"
     subresource_names    = ["sqlServer"]
