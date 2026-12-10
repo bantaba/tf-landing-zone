@@ -2,6 +2,7 @@ resource "azurerm_private_dns_zone" "corp_zone" {
   name                = var.dns_zone_name
   resource_group_name = var.hub_rg_name
   tags                = var.tags
+
 }
 
 resource "azurerm_private_dns_zone_virtual_network_link" "vnet_links" {
@@ -21,4 +22,24 @@ resource "azurerm_private_dns_a_record" "dns-zone-record" {
   private_dns_zone_id = azurerm_private_dns_zone.corp_zone.id
   tags                = var.tags
 }
- 
+
+/*
+
+resource "azurerm_private_dns_zone" "this" {
+  for_each            = var.private_dns_zones
+  name                = each.value
+  resource_group_name = var.resource_group_name
+  tags                = var.tags
+}
+
+resource "azurerm_private_dns_zone_virtual_network_link" "this" {
+  for_each              = local.zone_vnet_links
+  name                  = "link-${each.value.vnet_name}"
+  resource_group_name   = var.resource_group_name
+  private_dns_zone_name = azurerm_private_dns_zone.this[each.value.zone_name].name
+  virtual_network_id    = each.value.vnet_id
+  registration_enabled  = false
+  tags                  = var.tags
+}
+
+*/

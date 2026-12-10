@@ -1,5 +1,11 @@
+variable "vm_names" {
+  description = "A list of names for the Virtual Machines to which the extensions are applied."
+  type        = list(string)
+}
+
 #################### EXT VAR Section
 variable "extensions" {
+
   description = "VM extensions"
   type = map(object({
     publisher                  = string
@@ -40,10 +46,10 @@ variable "extensions" {
       automatic_upgrade_enabled  = true
     }
 
-    AzurePolicy = {
+    AzurePolicy = { # For Azure Machine Configuration, Requires System Assigned Id
       publisher                  = "Microsoft.GuestConfiguration"
       type                       = "ConfigurationforWindows"
-      type_handler_version       = "1.0"
+      type_handler_version       = "1.26.24"
       auto_upgrade_minor_version = true
       automatic_upgrade_enabled  = true
     }

@@ -21,8 +21,8 @@ resource "azurerm_kubernetes_cluster" "aks" {
   dns_prefix          = "aks-cluster"
 
   node_provisioning_profile {
-    default_node_pools = ""
-    mode               = ""
+    default_node_pool_ids = ["default"]
+    mode                  = "UserProvisioned"
   }
 
   default_node_pool {

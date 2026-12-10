@@ -14,6 +14,12 @@ resource "azurerm_linux_virtual_machine" "vm" {
     storage_account_type = "Standard_LRS"
   }
 
+  source_image_reference {
+    publisher = "Canonical"
+    offer     = "Ubuntu_Server_18.04_LTS"
+    sku       = "Gen2"
+    version   = "latest"
+  }
 }
 
 resource "azurerm_network_interface" "vm_nic" {

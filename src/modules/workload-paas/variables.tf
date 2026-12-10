@@ -18,3 +18,7 @@ variable "db_name" {
   description = "Name of the database"
   type        = string
 }
+variable "private_connection_resource_id" {
+  description = "The ID of the private connection resource"
+  type        = string
+}

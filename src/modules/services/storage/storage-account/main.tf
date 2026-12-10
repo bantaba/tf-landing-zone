@@ -13,8 +13,7 @@ resource "azurerm_storage_account" "sa" {
 
   # enhanced security
   # default_to_oauth_authentication = var.default_to_oauth_authentication
-  shared_access_key_enabled     = var.shared_access_key_enabled
-  public_network_access_enabled = var.public_network_access_enabled
+  shared_access_key_enabled = var.shared_access_key_enabled
 
   # network access config
   # dynamic "network_rules" {

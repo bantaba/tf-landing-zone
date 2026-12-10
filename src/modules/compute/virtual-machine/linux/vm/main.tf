@@ -1,5 +1,5 @@
 
-resource "azurerm_windows_virtual_machine" "main" {
+resource "azurerm_linux_virtual_machine" "main" {
   name                  = var.name
   location              = var.location
   resource_group_name   = var.rg_name
@@ -11,13 +11,13 @@ resource "azurerm_windows_virtual_machine" "main" {
 
   os_disk {
     caching              = "ReadWrite"
-    storage_account_type = "Standard_LRS"
+    storage_account_type = var.storage_account_type
   }
 
   source_image_reference {
-    publisher = "MicrosoftWindowsServer"
-    offer     = "WindowsServer"
-    sku       = "2016-Datacenter"
-    version   = "latest"
+    publisher = ""
+    offer     = ""
+    sku       = ""
+    version   = ""
   }
 }
