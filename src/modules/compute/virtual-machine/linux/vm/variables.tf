@@ -20,6 +20,17 @@ variable "vm_size" {
   type        = string
 }
 
+variable "storage_account_type" {
+  description = "The type of storage account for the OS disk."
+  type        = string
+  default     = "Standard_LRS"
+
+  validation {
+    condition     = contains(["Standard_LRS", "Standard_GRS", "Standard_ZRS", "Premium_LRS", "Premium_RS", "Premium_ZRS"], var.storage_account_type)
+    error_message = "The storage_account_type must be one of: Standard_LRS, Standard_GRS, Standard_ZRS, Premium_LRS, Premium_RS, Premium_ZRS."
+  }
+}
+
 variable "admin_username" {
   description = "The administrative username for the VM."
   type        = string
