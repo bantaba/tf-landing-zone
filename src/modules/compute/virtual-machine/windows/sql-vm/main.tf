@@ -73,14 +73,14 @@ resource "azurerm_virtual_machine" "vm_multidisk" {
   dynamic "storage_data_disk" {
     for_each = []
     iterator = "value"
-    labels = [ "value" ]
+    labels   = ["value"]
     content {
-      name = ""
-      create_option = ""
-      lun = ""
-      disk_size_gb = ""
-      managed_disk_type = ""
-      caching = ""
+      name                      = ""
+      create_option             = ""
+      lun                       = ""
+      disk_size_gb              = ""
+      managed_disk_type         = ""
+      caching                   = ""
       write_accelerator_enabled = ""
     }
   }

@@ -12,8 +12,8 @@ resource "azurerm_windows_virtual_machine_scale_set" "vmss" {
   provision_vm_agent           = var.provision_vm_agent
   vtpm_enabled                 = var.vtpm_enabled
   # enable_automatic_updates     = var.enable_automatic_updates
-  encryption_at_host_enabled   = var.encryption_at_host_enabled
-  secure_boot_enabled          = var.secure_boot_enabled
+  encryption_at_host_enabled = var.encryption_at_host_enabled
+  secure_boot_enabled        = var.secure_boot_enabled
 
   # automatic_instance_repair {
   #   enabled = false
@@ -41,9 +41,9 @@ resource "azurerm_windows_virtual_machine_scale_set" "vmss" {
     }
   }
 
-  automatic_os_upgrade_policy {                                   #Automatic OS Upgrade is not supported for this Virtual Machine Scale Set because a health probe or health extension was not specified."
+  automatic_os_upgrade_policy {                                    #Automatic OS Upgrade is not supported for this Virtual Machine Scale Set because a health probe or health extension was not specified."
     automatic_os_upgrade_enabled = var.enable_automatic_os_upgrade #false
-    automatic_rollback_enabled  = var.disable_automatic_rollback  #false #Microsoft.Compute/EncryptionAtHost' feature is not enabled for this subscription
+    automatic_rollback_enabled   = var.disable_automatic_rollback  #false #Microsoft.Compute/EncryptionAtHost' feature is not enabled for this subscription
   }
 
 

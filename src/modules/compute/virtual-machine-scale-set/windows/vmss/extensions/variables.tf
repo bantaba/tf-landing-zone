@@ -1,5 +1,5 @@
 
-
+# TODO: Further decouple/fork into individual ext.tf files, as-is deploys all, 
 #### Extension Var section
 variable "extensions" {
   description = "VMSS extensions"
@@ -141,23 +141,23 @@ variable "extensions" {
       # protected_settings = jsonencode({  "Password": var.active_directory_password })
     }
 
-    CustomScriptExtension = { # Can trigger alerts from alers due to potential security risk, look into other implementation
+    # CustomScriptExtension = { # Can trigger alerts from alers due to potential security risk, look into other implementation
 
-      publisher                  = "Microsoft.Compute"
-      auto_upgrade_minor_version = true
-      type                       = "CustomScriptExtension"
-      type_handler_version       = "1.10"
+    #   publisher                  = "Microsoft.Compute"
+    #   auto_upgrade_minor_version = true
+    #   type                       = "CustomScriptExtension"
+    #   type_handler_version       = "1.10"
 
-      settings = jsonencode({})
+    #   settings = jsonencode({})
 
-      protected_settings = jsonencode({
-        "commandToExecute" : "powershell -ExecutionPolicy Bypass -Scope Process  -file DeployAzSecPack.ps1",
-        "storageAccountName" : var.storage_acct_name,
-        "storageAccountKey" : var.storage_acct_key,
-        "fileUris" : [
-          "https://${var.storage_acct_name}.blob.core.windows.net/test-scripts/DeployAzSecPack.ps1"
-        ]
-      })
-    }
+    #   protected_settings = jsonencode({
+    #     "commandToExecute" : "powershell -ExecutionPolicy Bypass -Scope Process  -file DeployAzSecPack.ps1",
+    #     "storageAccountName" : var.storage_acct_name,
+    #     "storageAccountKey" : var.storage_acct_key,
+    #     "fileUris" : [
+    #       "https://${var.storage_acct_name}.blob.core.windows.net/test-scripts/DeployAzSecPack.ps1"
+    #     ]
+    #   })
+    # }
   }
 }
