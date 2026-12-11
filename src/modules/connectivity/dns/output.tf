@@ -1,14 +1,10 @@
-output "dns_zone_id" {
-  description = "The ID of the private DNS zone"
-  value       = azurerm_private_dns_zone.hub_zone.id
+output "private_dns_zone_ids" {
+  description = "Map of Private DNS zone names to their Azure resource IDs."
+  value       = { for k, v in azurerm_private_dns_zone.private_dns : k => v.id }
 }
 
-output "dns_zone_info" {
-  description = "The name of the private DNS zone"
-  value       = values(azurerm_private_dns_zone.hub_zone)
+output "private_dns_vnet_links" {
+  description = "Map of Private DNS Vnet links  resource IDs."
+  # value       = { for k, v in azurerm_private_dns_zone_virtual_network_link.vnet_links : k => v.id }
+  value = values(azurerm_private_dns_zone_virtual_network_link.vnet_links)
 }
-
-# output "private_dns_zone_ids" {
-#   description = "Map of Private DNS zone names to their Azure resource IDs."
-#   value       = { for k, v in azurerm_private_dns_zone.hub_zone : k => v.id }
-# }

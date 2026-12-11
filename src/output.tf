@@ -69,9 +69,14 @@ output "hub_2_iaas_peering" {
   value       = module.network_hub_spoke.hub_to_iaas_peering
 }
 
-output "private_dns_zone" {
+output "private_dns_zone_ids" {
   description = "Output Peering info"
-  value       = module.dns.dns_zone_id
+  value       = module.dns.private_dns_zone_ids
+}
+
+output "private_dns_vnet_links" {
+  description = "Output Peering info"
+  value       = module.dns.private_dns_vnet_links
 }
 
 # output "private_endpoint_id" {

@@ -1,5 +1,5 @@
-variable "dns_zone_rg_name" {
-  description = "The name of the hub resource group"
+variable "resource_group_name" {
+  description = "The name of the resource group"
   type        = string
 }
 
@@ -25,25 +25,11 @@ variable "tags" {
 }
 
 
-/*
 
 
-variable "cname_records" {
-  description = "A map of CNAME records to create"
-  type = map(object({
-    ttl    = number
-    target = string
-  }))
-  default = {}
-}
-
-variable "dns_zone_rg_name" {
-  description = "The name of the resource group for the DNS zone"
-  type        = string
-}
 locals {
   zone_vnet_links = {
-    for pair in setproduct(keys(azurerm_private_dns_zone.this), keys(var.virtual_network_ids)) :
+    for pair in setproduct(keys(azurerm_private_dns_zone.private_dns), keys(var.virtual_network_ids)) :
     "${pair[0]}-${pair[1]}" => {
       zone_name = pair[0]
       vnet_name = pair[1]
@@ -73,5 +59,3 @@ variable "virtual_network_ids" {
   #   spoke-1 = "/subscriptions/.../virtualNetworks/vnet-spoke-1"
   # }
 }
-
-*/

@@ -26,14 +26,17 @@ module "network_hub_spoke" {
   # private_dns_zone_id = module.dns.dns_zone_id
 }
 
-module "dns" {
-  source           = "./modules/connectivity/dns"
 
-  # private DNS
-  dns_zone_name = "hub-private-dns"
-  dns_zone_rg_name = module.platform-rg.resource_group_names["network"]
-  dns_vnet_link_name = "link-hub-dns"
-  vnet_id = module.network_hub_spoke.vnet_ids["hub"]
+## private DNS
+module "dns" {
+  source = "./modules/connectivity/dns"
+
+ 
+  virtual_network_ids = module.network_hub_spoke.vnet_ids
+  dns_zone_name       = "hub-private-dns"
+  resource_group_name = module.platform-rg.resource_group_names["network"]
+  dns_vnet_link_name  = "link-hub-dns"
+  vnet_id             = module.network_hub_spoke.vnet_ids["hub"]
   # vnet_links = {
   #   hub         = { virtual_network_id = module.network_hub_spoke.subnet_ids_map["hub_internal"], private_endpoint_id = module.network_hub_spoke.private_endpoint_ids_map["hub"] }
   #   spoke_iaas  = { virtual_network_id = module.network_hub_spoke.subnet_ids_map["spoke_iaas_internal"], private_endpoint_id = module.network_hub_spoke.private_endpoint_ids_map["spoke-iaas"] }
@@ -42,6 +45,15 @@ module "dns" {
   # }
   tags = var.default_tags
 }
+
+### Storage Acct
+module "platform_sa" {
+  source = "./modules/services/storage-account"
+
+
+}
+
+
 /*
 ## Call Identity Module (ADDS)
 module "identity" {
