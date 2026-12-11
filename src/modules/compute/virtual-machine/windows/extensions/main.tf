@@ -1,5 +1,5 @@
 locals {
-  extension_keys = keys(var.extensions)
+  extension_keys            = keys(var.extensions)
   vm_extension_combinations = setproduct(var.vm_names, local.extension_keys)
 }
 
