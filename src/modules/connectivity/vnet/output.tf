@@ -10,6 +10,11 @@ output "subnet_ids_list" {
   value = values(azurerm_subnet.subnet) # more cleaner
 }
 
+output "vnet_ids" {
+  description = "Output as a map (key:value pair)"
+  value       = { for id, vnet in azurerm_virtual_network.vnet : id => vnet.id }
+}
+
 output "network_ids" {
   description = ""
   value       = values(azurerm_virtual_network.vnet)

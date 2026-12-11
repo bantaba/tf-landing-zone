@@ -48,6 +48,11 @@ variable "vnets" {
           name           = "hub-internal"
           address_prefix = ["10.0.3.0/24"]
         }
+
+        private_endpoint = {
+          name           = "hub-private-endpoint-internal"
+          address_prefix = ["10.0.4.0/24"]
+        }
       }
     }
 
@@ -172,10 +177,10 @@ variable "next_hop_type" {
   default     = "VnetLocal"
 }
 
-variable "private_dns_zone_id" {
-  description = "The ID of the private DNS zone"
-  type        = string
-}
+# variable "private_dns_zone_id" {
+#   description = "The ID of the private DNS zone"
+#   type        = string
+# }
 
 locals {
   nsg_rules = csvdecode(file("${path.module}/nsg_rules.csv"))
