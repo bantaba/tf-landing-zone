@@ -1,4 +1,4 @@
-variable "hub_rg_name" {
+variable "dns_zone_rg_name" {
   description = "The name of the hub resource group"
   type        = string
 }
@@ -6,17 +6,27 @@ variable "hub_rg_name" {
 variable "dns_zone_name" {
   description = "The name of the private DNS zone"
   type        = string
-  default     = "corp-zone"
+  default     = "hub-zone"
 }
 
-variable "vnet_links" {
-  description = "A map of virtual network links to create"
-  type = map(object({
-    virtual_network_id  = string
-    private_endpoint_id = string
-  }))
-  default = {}
+variable "dns_vnet_link_name" {
+  description = "he name of the Private DNS Zone Virtual Network Link. "
+  type        = string
 }
+
+variable "vnet_id" {
+  description = "The ID of the Virtual Network that should be linked to the DNS Zone."
+  type        = string
+}
+
+variable "tags" {
+  description = "A map of tags to apply to all resources"
+  type        = map(string)
+}
+
+
+/*
+
 
 variable "cname_records" {
   description = "A map of CNAME records to create"
@@ -31,16 +41,6 @@ variable "dns_zone_rg_name" {
   description = "The name of the resource group for the DNS zone"
   type        = string
 }
-
-variable "tags" {
-  description = "A map of tags to apply to all resources"
-  type        = map(string)
-  default     = {}
-}
-
-
-/*
-
 locals {
   zone_vnet_links = {
     for pair in setproduct(keys(azurerm_private_dns_zone.this), keys(var.virtual_network_ids)) :

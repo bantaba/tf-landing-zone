@@ -23,8 +23,13 @@ output "network_ids" {
   value       = module.network_hub_spoke.network_ids
 }
 
+output "vnet_ids" {
+  description = ""
+  value       = module.network_hub_spoke.vnet_ids
+}
 
-output "subnet_id_list" {
+
+output "subnet_id_list" { # Deprecated resource attribute "enforce_private_link_endpoint_network_policies" used. Refer to the provider documentation for details.
   description = "The Azure Resource ID of the Hub Virtual Network."
   value       = module.network_hub_spoke.subnet_ids_list
 }
@@ -64,7 +69,7 @@ output "hub_2_iaas_peering" {
   value       = module.network_hub_spoke.hub_to_iaas_peering
 }
 
-output "dns_zone_name" {
+output "private_dns_zone" {
   description = "Output Peering info"
   value       = module.dns.dns_zone_id
 }
