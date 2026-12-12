@@ -174,7 +174,7 @@ variable "next_hop_in_ip_address" {
 variable "next_hop_type" {
   description = " [\"Internet\" \"None\" \"VirtualAppliance\" \"VirtualApplianceEcmp\" \"VirtualNetworkGateway\" \"VnetLocal\"]"
   type        = string
-  default     = "VnetLocal"
+  default     = "VirtualAppliance"
 }
 
 # variable "private_dns_zone_id" {

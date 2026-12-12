@@ -24,6 +24,7 @@ module "workload-rg" {
 
 ## Call Networking Module 
 module "network_hub_spoke" {
+  depends_on = [ module.platform-rg ]
   source             = "./modules/connectivity/vnet"
   rg_prefix          = local.network.vnet_name
   location           = var.location
@@ -75,7 +76,7 @@ module "private_endpoint_plat-sa" {
   resource_group_name            = module.platform-rg.resource_group_names["network"]
   private_connection_resource_id = module.platform_sa.sa_id
   private_dns_zone_id            = module.dns.list_private_dns_zone_ids
-  subresource_names              = [module.platform_sa.sa_name]
+  subresource_names              = ["blob"]
   subnet_id                      = module.network_hub_spoke.subnet_ids_map["hub-private-endpoint-internal"] 
 }
 

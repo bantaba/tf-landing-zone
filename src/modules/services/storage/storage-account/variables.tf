@@ -186,7 +186,7 @@ variable "public_network_access_enabled" {
 variable "shared_access_key_enabled" {
   description = "Indicates whether the storage account permits requests to be authorized with the account access key via Shared Key"
   type        = bool
-  default     = false
+  default     = true
   nullable    = false
 }
 

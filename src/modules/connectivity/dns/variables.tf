@@ -40,15 +40,12 @@ locals {
 
 
 #A list of sub-resource names of the PaaS service, can be of blob, file, table, or queue, loganalytics, vault, sqlServer, ...
-variable "private_dns_zones" { # 
+variable "private_dns_zones" { # update to be map(set(strings))
   type        = set(string)
   description = "Set of Azure Private Link DNS zone names to provision centrally."
   default = [
     "privatelink.blob.core.windows.net",
     "privatelink.file.core.windows.net",
-    "privatelink.vaultcore.azure.net",
-    "privatelink.database.windows.net",
-    "privatelink.azurecr.io",
     "privatelink.queue.core.windows.net",
     "privatelink.table.core.windows.net",
     "privatelink.web.core.windows.net",
@@ -65,3 +62,58 @@ variable "virtual_network_ids" {
   #   spoke-1 = "/subscriptions/.../virtualNetworks/vnet-spoke-1"
   # }
 }
+
+/*
+variable "private_dns_zones" {
+  description = "Private DNS zones grouped by Azure service type."
+
+  type = map(set(string))
+
+  default = {
+    keyvault = [
+      "privatelink.vaultcore.azure.net"
+    ]
+
+    acr = [
+      "privatelink.azurecr.io"
+    ]
+
+    storage = [
+      "privatelink.blob.core.windows.net",
+      "privatelink.dfs.core.windows.net",
+      "privatelink.file.core.windows.net",
+      "privatelink.queue.core.windows.net",
+      "privatelink.table.core.windows.net",
+      "privatelink.web.core.windows.net"
+    ]
+
+    sql = [
+      "privatelink.database.windows.net"
+    ]
+
+    postgresql = [
+      "privatelink.postgres.database.azure.com"
+    ]
+
+    mysql = [
+      "privatelink.mysql.database.azure.com"
+    ]
+
+    cosmosdb = [
+      "privatelink.documents.azure.com"
+    ]
+  }
+}
+locals {
+  all_private_dns_zones = toset(flatten([
+    for service, zones in var.private_dns_zones : tolist(zones)
+  ]))
+}
+
+resource "azurerm_private_dns_zone" "private" {
+  for_each = local.all_private_dns_zones
+
+  name                = each.value
+  resource_group_name = azurerm_resource_group.hub.name
+}
+*/

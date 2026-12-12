@@ -14,8 +14,8 @@ resource "azurerm_route_table" "spoke_rt" {
 # Hub to IaaS Spoke
 resource "azurerm_virtual_network_peering" "hub_to_iaas" {
   name                         = "hub-to-iaas"
-  resource_group_name          = var.hub_rg_name
-  remote_virtual_network_id    = one([for vnet in azurerm_virtual_network.vnet : vnet.id if vnet.name == "lz-default-hub-vnet"])
+  resource_group_name          =  var.hub_rg_name
+  remote_virtual_network_id    = one([for vnet in azurerm_virtual_network.vnet : vnet.id if vnet.name == "lz-default-spoke_iaas-vnet"])
   virtual_network_name         = one([for vnet in azurerm_virtual_network.vnet : vnet.name if vnet.name == "lz-default-hub-vnet"])
   allow_virtual_network_access = true
   allow_forwarded_traffic      = true
@@ -26,7 +26,7 @@ resource "azurerm_virtual_network_peering" "hub_to_iaas" {
 resource "azurerm_virtual_network_peering" "hub_to_paas" {
   name                         = "hub-to-paas"
   resource_group_name          = var.hub_rg_name
-  remote_virtual_network_id    = one([for vnet in azurerm_virtual_network.vnet : vnet.id if vnet.name == "lz-default-hub-vnet"])
+  remote_virtual_network_id    = one([for vnet in azurerm_virtual_network.vnet : vnet.id if vnet.name == "lz-default-spoke_paas-vnet"])
   virtual_network_name         = one([for vnet in azurerm_virtual_network.vnet : vnet.name if vnet.name == "lz-default-hub-vnet"])
   allow_virtual_network_access = true
   allow_forwarded_traffic      = true
@@ -36,7 +36,7 @@ resource "azurerm_virtual_network_peering" "hub_to_paas" {
 resource "azurerm_virtual_network_peering" "hub_to_micro" {
   name                         = "hub-to-micro"
   resource_group_name          = var.hub_rg_name
-  remote_virtual_network_id    = one([for vnet in azurerm_virtual_network.vnet : vnet.id if vnet.name == "lz-default-hub-vnet"])
+  remote_virtual_network_id    = one([for vnet in azurerm_virtual_network.vnet : vnet.id if vnet.name == "lz-default-spoke_micro-vnet"])
   virtual_network_name         = one([for vnet in azurerm_virtual_network.vnet : vnet.name if vnet.name == "lz-default-hub-vnet"])
   allow_virtual_network_access = true
   allow_forwarded_traffic      = true
