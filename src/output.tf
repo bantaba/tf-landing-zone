@@ -32,10 +32,11 @@ output "vnet_ids" {
 output "subnet_id_list" { # Deprecated resource attribute "enforce_private_link_endpoint_network_policies" used. Refer to the provider documentation for details.
   description = "The Azure Resource ID of the Hub Virtual Network."
   value       = module.network_hub_spoke.subnet_ids_list
+  # value = keys(module.network_hub_spoke.subnet_ids_map)
 }
 
 output "subnet_id_map" {
-  description = "The Azure Resource ID of the Hub Virtual Network."
+  description = "The Azure Resource ID of the Hub Virtual Network.  "
   value       = module.network_hub_spoke.subnet_ids_map
 }
 

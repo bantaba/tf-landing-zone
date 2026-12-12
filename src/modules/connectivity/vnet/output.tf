@@ -1,13 +1,13 @@
 output "subnet_ids_map" {
   description = "Output as a map (key:value pair)"
-  value       = { for id, subnet in azurerm_subnet.subnet : id => subnet.id }
+  value       = { for id, subnet in azurerm_subnet.subnet : subnet.name => subnet.id }
+  # value = keys(azurerm_subnet.subnet)
 }
 
-# To get a clean List: ["id1"]
 output "subnet_ids_list" {
   description = "Output as a list"
-  # value = [ for subnet in azurerm_subnet.subnet : subnet.id ]
-  value = values(azurerm_subnet.subnet) # more cleaner
+  value       = [for subnet in azurerm_subnet.subnet : subnet.id]
+  # value = values(azurerm_subnet.subnet.id) # more cleaner
 }
 
 output "vnet_ids" {
