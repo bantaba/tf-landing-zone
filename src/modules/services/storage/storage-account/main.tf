@@ -57,7 +57,7 @@ resource "azurerm_storage_account" "sa" {
 resource "azurerm_storage_container" "sa_container" {
   depends_on            = [azurerm_storage_account.sa]
   name                  = lower(var.sa_container_name)
-  storage_account_id    = var.storage_account_id != null ? var.storage_account_id : azurerm_storage_account.sa.id
+  storage_account_name  = azurerm_storage_account.sa.name
   container_access_type = var.container_access_type
 }
 

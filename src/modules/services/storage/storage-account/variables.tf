@@ -118,12 +118,12 @@ variable "sa_container_name" {
   }
 }
 
-variable "storage_account_id" {
-  type        = string
-  nullable    = true
-  default     = null
-  description = ""
-}
+# variable "storage_account_id" {
+#   type        = string
+#   nullable    = true
+#   default     = null
+#   description = ""
+# }
 
 variable "storage_container_id" {
   type        = string

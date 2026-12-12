@@ -79,10 +79,16 @@ output "private_dns_vnet_links" {
   value       = module.dns.private_dns_vnet_links
 }
 
-# output "private_endpoint_id" {
-#   description = "Output PE info"
-#   value       = module.network_hub_spoke.private_endpoint_ids_map
-# }
+output "list_private_dns_zone_ids" {
+  description = "Output Peering info"
+  value       = module.dns.list_private_dns_zone_ids
+}
+
+
+output "private_endpoint_id" {
+  description = "Output PE info"
+  value       = module.private_endpoint_plat-sa.private_endpoint_ids_map
+}
 
 
 

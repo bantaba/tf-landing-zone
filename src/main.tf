@@ -1,3 +1,11 @@
+
+# Generate random suffix for Storage Account/KV name to ensure global uniqueness
+# Storage Account names must be globally unique across all Azure tenants
+resource "random_id" "this" {
+  byte_length = 3 # Generates 6-character hex string (3 bytes = 6 hex chars)
+}
+
+
 ## Create Resource Groups for Platform
 module "platform-rg" {
   source              = "./modules/resource-group"
@@ -31,7 +39,7 @@ module "network_hub_spoke" {
 module "dns" {
   source = "./modules/connectivity/dns"
 
- 
+
   virtual_network_ids = module.network_hub_spoke.vnet_ids
   dns_zone_name       = "hub-private-dns"
   resource_group_name = module.platform-rg.resource_group_names["network"]
@@ -43,16 +51,33 @@ module "dns" {
   #   spoke_paas  = { virtual_network_id = module.network_hub_spoke.subnet_ids_map["spoke_paas_internal"], private_endpoint_id = module.network_hub_spoke.private_endpoint_ids_map["spoke-paas"] }
   #   spoke_micro = { virtual_network_id = module.network_hub_spoke.subnet_ids_map["spoke_micro_internal"], private_endpoint_id = module.network_hub_spoke.private_endpoint_ids_map["spoke-micro"] }
   # }
-  tags = var.default_tags
+  tags = merge(var.default_tags, tomap({ "DeployedOn" = "${formatdate("YYYY-MMM-DD", timestamp())}" }))
 }
 
 ### Storage Acct
 module "platform_sa" {
-  source = "./modules/services/storage-account"
+  source = "./modules/services/storage/storage-account"
 
-
+  storage_account_name = "${terraform.workspace}platform${random_id.this.hex}"
+  sa_location          = var.location
+  sa_rg_name           = module.platform-rg.resource_group_names["network"]
+  sa_container_name    = local.data.storage_container_name
+  tags                 = merge(var.default_tags, tomap({ "DeployedOn" = "${formatdate("YYYY-MMM-DD", timestamp())}" }))
 }
 
+
+## Private Endpoint for platform-sa
+
+# Select the subnet named "app-subnet"
+module "private_endpoint_plat-sa" {
+  source                         = "./modules/services/endpoints"
+  location                       = var.location
+  resource_group_name            = module.platform-rg.resource_group_names["network"]
+  private_connection_resource_id = module.platform_sa.sa_id
+  private_dns_zone_id            = module.dns.list_private_dns_zone_ids
+  subresource_names              = [module.platform_sa.sa_name]
+  subnet_id                      = module.network_hub_spoke.subnet_ids_map["hub-private-endpoint-internal"] 
+}
 
 /*
 ## Call Identity Module (ADDS)
