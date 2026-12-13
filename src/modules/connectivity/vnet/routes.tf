@@ -14,7 +14,7 @@ resource "azurerm_route_table" "spoke_rt" {
 # Hub to IaaS Spoke
 resource "azurerm_virtual_network_peering" "hub_to_iaas" {
   name                         = "hub-to-iaas"
-  resource_group_name          =  var.hub_rg_name
+  resource_group_name          = var.hub_rg_name
   remote_virtual_network_id    = one([for vnet in azurerm_virtual_network.vnet : vnet.id if vnet.name == "lz-default-spoke_iaas-vnet"])
   virtual_network_name         = one([for vnet in azurerm_virtual_network.vnet : vnet.name if vnet.name == "lz-default-hub-vnet"])
   allow_virtual_network_access = true

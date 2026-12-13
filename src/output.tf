@@ -70,26 +70,26 @@ output "hub_2_iaas_peering" {
   value       = module.network_hub_spoke.hub_to_iaas_peering
 }
 
-output "private_dns_zone_ids" {
-  description = "Output Peering info"
-  value       = module.dns.private_dns_zone_ids
-}
+# output "private_dns_zone_ids" {
+#   description = "Output Peering info"
+#   value       = module.dns.private_dns_zone_ids
+# }
 
-output "private_dns_vnet_links" {
-  description = "Output Peering info"
-  value       = module.dns.private_dns_vnet_links
-}
+# output "private_dns_vnet_links" {
+#   description = "Output Peering info"
+#   value       = module.dns.private_dns_vnet_links
+# }
 
-output "list_private_dns_zone_ids" {
-  description = "Output Peering info"
-  value       = module.dns.list_private_dns_zone_ids
-}
+# output "list_private_dns_zone_ids" {
+#   description = "Output Peering info"
+#   value       = module.dns.list_private_dns_zone_ids
+# }
 
 
-output "private_endpoint_id" {
-  description = "Output PE info"
-  value       = module.private_endpoint_plat-sa.private_endpoint_ids_map
-}
+# output "private_endpoint_id" {
+#   description = "Output PE info"
+#   value       = module.private_endpoint_plat-sa.private_endpoint_ids_map
+# }
 
 
 

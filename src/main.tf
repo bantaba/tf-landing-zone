@@ -20,6 +20,7 @@ module "workload-rg" {
   location            = var.location
 }
 
+/*
 ## Call Networking Module 
 module "network_hub_spoke" {
   depends_on         = [module.platform-rg]
@@ -32,6 +33,7 @@ module "network_hub_spoke" {
   hub_rg_name        = module.platform-rg.resource_group_names["network"]
   # private_dns_zone_id = module.dns.dns_zone_id
 }
+
 
 
 ## private DNS
@@ -68,7 +70,7 @@ module "platform_sa" {
 ## Private Endpoint for platform-sa
 
 # Select the subnet named "app-subnet"
-module "private_endpoint_plat-sa" {  # incurs cost, ONLY enable links to be consumed
+module "private_endpoint_plat-sa" { # incurs cost, ONLY enable links to be consumed
   source                         = "./modules/services/endpoints"
   location                       = var.location
   resource_group_name            = module.platform-rg.resource_group_names["network"]
@@ -86,8 +88,6 @@ module "plat-gw" {
   subnet_id           = module.network_hub_spoke.subnet_ids_map["GatewaySubnet"]
   # sku                 = "basic"
 }
-
-/*
 ## Call Identity Module (ADDS)
 module "identity" {
   source         = "./modules/identity"

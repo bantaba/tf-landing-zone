@@ -14,7 +14,7 @@ variable "subnet_id" {
 }
 
 variable "sku" { # ["Basic" "VpnGw1AZ" "VpnGw2AZ" "VpnGw3AZ" "VpnGw24Z" "VpnGw5AZ"]
-  description = "The SKU of the VPN gateway." 
+  description = "The SKU of the VPN gateway."
   type        = string
   default     = "Basic"
 }

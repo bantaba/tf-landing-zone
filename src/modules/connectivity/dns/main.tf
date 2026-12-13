@@ -11,6 +11,6 @@ resource "azurerm_private_dns_zone_virtual_network_link" "vnet_links" {
   resource_group_name   = var.resource_group_name
   private_dns_zone_name = azurerm_private_dns_zone.private_dns[each.value.zone_name].name
   virtual_network_id    = each.value.vnet_id
-  registration_enabled  = false
+  registration_enabled  = true
   tags                  = var.tags
 }

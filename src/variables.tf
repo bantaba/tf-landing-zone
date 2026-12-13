@@ -23,7 +23,7 @@ variable "workload_rg_name" {
 variable "location" {
   description = "Azure region"
   type        = string
-  default     = "West US"
+  default     = "westus"
 }
 
 variable "hub_vnet_address" {

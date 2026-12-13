@@ -40,16 +40,16 @@ locals {
 
 
 #A list of sub-resource names of the PaaS service, can be of blob, file, table, or queue, loganalytics, vault, sqlServer, ...
-variable "private_dns_zones" { # update to be map(set(strings))
+variable "private_dns_zones" { # update to be map(set(strings)) # TODO: these costs, just enable ones to be used
   type        = set(string)
   description = "Set of Azure Private Link DNS zone names to provision centrally."
   default = [
     "privatelink.blob.core.windows.net",
-    "privatelink.file.core.windows.net",
-    "privatelink.queue.core.windows.net",
-    "privatelink.table.core.windows.net",
-    "privatelink.web.core.windows.net",
-    "privatelink.dfs.core.windows.net"
+    # "privatelink.file.core.windows.net",
+    # "privatelink.queue.core.windows.net",
+    # "privatelink.table.core.windows.net",
+    # "privatelink.web.core.windows.net",
+    # "privatelink.dfs.core.windows.net"
   ]
 }
 
