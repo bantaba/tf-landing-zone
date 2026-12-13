@@ -11,7 +11,6 @@ module "platform-rg" {
   source              = "./modules/resource-group"
   resource_group_name = var.platform_rg_name
   location            = var.location
-  tags                = merge(var.default_tags, tomap({ "DeployedOn" = "${formatdate("YYYY-MMM-DD", timestamp())}" }))
 }
 
 ## Create Resource Groups for Workloads
@@ -19,12 +18,11 @@ module "workload-rg" {
   source              = "./modules/resource-group"
   resource_group_name = var.workload_rg_name
   location            = var.location
-  tags                = merge(var.default_tags, tomap({ "DeployedOn" = "${formatdate("YYYY-MMM-DD", timestamp())}" }))
 }
 
 ## Call Networking Module 
 module "network_hub_spoke" {
-  depends_on = [ module.platform-rg ]
+  depends_on         = [module.platform-rg]
   source             = "./modules/connectivity/vnet"
   rg_prefix          = local.network.vnet_name
   location           = var.location
@@ -70,14 +68,23 @@ module "platform_sa" {
 ## Private Endpoint for platform-sa
 
 # Select the subnet named "app-subnet"
-module "private_endpoint_plat-sa" {
+module "private_endpoint_plat-sa" {  # incurs cost, ONLY enable links to be consumed
   source                         = "./modules/services/endpoints"
   location                       = var.location
   resource_group_name            = module.platform-rg.resource_group_names["network"]
   private_connection_resource_id = module.platform_sa.sa_id
   private_dns_zone_id            = module.dns.list_private_dns_zone_ids
   subresource_names              = ["blob"]
-  subnet_id                      = module.network_hub_spoke.subnet_ids_map["hub-private-endpoint-internal"] 
+  subnet_id                      = module.network_hub_spoke.subnet_ids_map["hub-private-endpoint-internal"]
+}
+
+module "plat-gw" {
+  source              = "./modules/connectivity/vpn_gateway"
+  name                = "test"
+  location            = var.location
+  resource_group_name = module.platform-rg.resource_group_names["network"]
+  subnet_id           = module.network_hub_spoke.subnet_ids_map["GatewaySubnet"]
+  # sku                 = "basic"
 }
 
 /*
