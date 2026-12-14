@@ -43,7 +43,7 @@ variable "environment" {
 variable "region" {
   type        = string
   description = "The Azure region."
-  default = "westus2"
+  default     = "westus2"
 
   validation {
     condition     = contains(["westus", "westus2", "westus3", "eastus", "eastus2", "southwestus"], var.region)

@@ -1,3 +1,17 @@
+module "tags" {
+  source       = "../../common/tags"
+  project_name = var.project_name
+  environment  = var.environment
+  owner        = var.owner
+  deployed_by  = var.deployed_by
+  team         = var.team
+  contact      = var.contact
+  cost_center  = var.cost_center
+  organization = var.organization
+  request_id   = var.request_id
+  extra_tags   = var.extra_tags
+}
+
 resource "azurerm_storage_account" "sa" {
   name                              = var.storage_account_name
   location                          = var.sa_location
@@ -51,15 +65,29 @@ resource "azurerm_storage_account" "sa" {
     ignore_changes = [shared_access_key_enabled]
   }
 
-  tags = var.tags
+  tags = module.tags.tags
 }
 
-resource "azurerm_storage_container" "sa_container" {
-  depends_on            = [azurerm_storage_account.sa]
-  name                  = lower(var.sa_container_name)
-  storage_account_name  = azurerm_storage_account.sa.name
-  container_access_type = var.container_access_type
-}
+# resource "azurerm_storage_blob" "sa_blob" { #working but actual file names being truncated
+#   depends_on           = [azurerm_storage_account.sa, azurerm_storage_container.sa_container]
+#   for_each             = fileset(".", "${path.module}/fileUploads/*") #TODO: check for existance first
+#   name                 = trim(each.key, "${path.module}/fileUploads/")
+#   storage_container_id = var.storage_container_id != null ? var.storage_container_id : azurerm_storage_account.sa_container.id  # coalesce(var.storage_container_id, azurerm_storage_account.sa_container.id)
+#   type                 = var.sa_blob_type
+#   source               = each.key
+#   content_md5          = filemd5(each.key)
+# } #TODO: fix err: A managed resource "azurerm_storage_account" "sa_container" has not been declared in module.sa.
+
+
+# resource "azurerm_storage_blob" "sa_blob" { #working but actual file names being truncated
+#   depends_on           = [azurerm_storage_account.sa, azurerm_storage_container.sa_container]
+#   for_each             = fileset(".", "${path.module}/fileUploads/*") #TODO: check for existance first
+#   name                 = trim(each.key, "${path.module}/fileUploads/")
+#   storage_container_id = var.storage_container_id != null ? var.storage_container_id : azurerm_storage_account.sa_container.id  # coalesce(var.storage_container_id, azurerm_storage_account.sa_container.id)
+#   type                 = var.sa_blob_type
+#   source               = each.key
+#   content_md5          = filemd5(each.key)
+# } #TODO: fix err: A managed resource "azurerm_storage_account" "sa_container" has not been declared in module.sa.
 
 # resource "azurerm_storage_blob" "sa_blob" { #working but actual file names being truncated
 #   depends_on           = [azurerm_storage_account.sa, azurerm_storage_container.sa_container]
