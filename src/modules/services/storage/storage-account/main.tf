@@ -1,5 +1,5 @@
 module "tags" {
-  source       = "../../common/tags"
+  source       = "../../../../common/tags"
   project_name = var.project_name
   environment  = var.environment
   owner        = var.owner
