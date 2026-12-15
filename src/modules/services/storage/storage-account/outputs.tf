@@ -76,14 +76,14 @@ output "sa_resource_group_name" {
   sensitive   = false
 }
 
-output "sa_container_name" {
-  description = "The name of the primary storage container"
-  value       = azurerm_storage_container.sa_container.name
-  sensitive   = false
-}
+# output "sa_container_name" {
+#   description = "The name of the primary storage container"
+#   value       = azurerm_storage_container.sa_container.name
+#   sensitive   = false
+# }
 
-output "sa_container_id" {
-  description = "The resource ID of the primary storage container"
-  value       = azurerm_storage_container.sa_container.id
-  sensitive   = false
-}
+# output "sa_container_id" {
+#   description = "The resource ID of the primary storage container"
+#   value       = azurerm_storage_container.sa_container.id
+#   sensitive   = false
+# }
