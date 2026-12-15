@@ -29,5 +29,5 @@ resource "azurerm_private_endpoint" "private-endpoint" {
   #   }
   # }
 
-  tags = merge(var.tags, tomap({ "DeployedOn" = "${formatdate("YYYY-MMM-DD", timestamp())}" }))
+  tags = merge(module.tags.tags, tomap({ "DeployedOn" = "${formatdate("YYYY-MMM-DD", timestamp())}" }))
 }
