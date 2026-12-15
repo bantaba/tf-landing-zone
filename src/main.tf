@@ -1,9 +1,10 @@
-
+#TODO: Modularized resources random*, time*
 # Generate random suffix for Storage Account/KV name to ensure global uniqueness
 # Storage Account names must be globally unique across all Azure tenants
 resource "random_id" "this" {
   byte_length = 3 # Generates 6-character hex string (3 bytes = 6 hex chars)
 }
+
 
 
 ## Create Resource Groups for Platform
@@ -20,7 +21,6 @@ module "workload-rg" {
   location            = var.location
 }
 
-/*
 ## Call Networking Module 
 module "network_hub_spoke" {
   depends_on         = [module.platform-rg]
@@ -39,20 +39,11 @@ module "network_hub_spoke" {
 ## private DNS
 module "dns" {
   source = "./modules/connectivity/dns"
-
-
   virtual_network_ids = module.network_hub_spoke.vnet_ids
   dns_zone_name       = "hub-private-dns"
   resource_group_name = module.platform-rg.resource_group_names["network"]
   dns_vnet_link_name  = "link-hub-dns"
   vnet_id             = module.network_hub_spoke.vnet_ids["hub"]
-  # vnet_links = {
-  #   hub         = { virtual_network_id = module.network_hub_spoke.subnet_ids_map["hub_internal"], private_endpoint_id = module.network_hub_spoke.private_endpoint_ids_map["hub"] }
-  #   spoke_iaas  = { virtual_network_id = module.network_hub_spoke.subnet_ids_map["spoke_iaas_internal"], private_endpoint_id = module.network_hub_spoke.private_endpoint_ids_map["spoke-iaas"] }
-  #   spoke_paas  = { virtual_network_id = module.network_hub_spoke.subnet_ids_map["spoke_paas_internal"], private_endpoint_id = module.network_hub_spoke.private_endpoint_ids_map["spoke-paas"] }
-  #   spoke_micro = { virtual_network_id = module.network_hub_spoke.subnet_ids_map["spoke_micro_internal"], private_endpoint_id = module.network_hub_spoke.private_endpoint_ids_map["spoke-micro"] }
-  # }
-  tags = merge(var.default_tags, tomap({ "DeployedOn" = "${formatdate("YYYY-MMM-DD", timestamp())}" }))
 }
 
 ### Storage Acct
@@ -63,7 +54,6 @@ module "platform_sa" {
   sa_location          = var.location
   sa_rg_name           = module.platform-rg.resource_group_names["network"]
   sa_container_name    = local.data.storage_container_name
-  tags                 = merge(var.default_tags, tomap({ "DeployedOn" = "${formatdate("YYYY-MMM-DD", timestamp())}" }))
 }
 
 
@@ -79,7 +69,7 @@ module "private_endpoint_plat-sa" { # incurs cost, ONLY enable links to be consu
   subresource_names              = ["blob"]
   subnet_id                      = module.network_hub_spoke.subnet_ids_map["hub-private-endpoint-internal"]
 }
-
+/*
 module "plat-gw" {
   source              = "./modules/connectivity/vpn_gateway"
   name                = "test"

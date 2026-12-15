@@ -1,6 +1,7 @@
 module "naming" {
   source        = "../../../common/naming"
   prefix        = "vpn"
+  platform_name = var.d
   workload_name = var.name
   environment   = var.environment
   region        = var.location
@@ -37,8 +38,6 @@ resource "azurerm_virtual_network_gateway" "vpn_gateway" {
     subnet_id            = var.subnet_id
     public_ip_address_id = azurerm_public_ip.vpn_gateway_ip.id
   }
-
-
 
   tags = module.tags.tags
 }

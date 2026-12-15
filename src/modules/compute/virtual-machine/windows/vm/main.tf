@@ -73,7 +73,7 @@ resource "azurerm_windows_virtual_machine" "windows_vm" {
   vtpm_enabled               = var.vtpm_enabled
   patch_mode                 = var.patch_mode
   patch_assessment_mode      = var.patch_mode
-  automatic_updates_enabled  = var.automatic_updates_enabled
+  # automatic_updates_enabled  = var.automatic_updates_enabled
   hotpatching_enabled        = var.hotpatching_enabled
   allow_extension_operations = var.allow_extension_operations #true
   encryption_at_host_enabled = var.encryption_at_host_enabled

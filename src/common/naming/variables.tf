@@ -1,17 +1,18 @@
 variable "prefix" {
   type        = string
   description = "The prefix to use for resource naming."
-  default     = "platform"
+  default     = "pf"
 
   validation {
-    condition     = contains(["wk", "pf"], var.prefix)
-    error_message = "The prefix must be either \"wk\" or \"pf\"."
+    condition     = contains(["wl", "pf"], var.prefix)
+    error_message = "The prefix must be either Workload(\"wk\") or  Platform(\"pf\")."
   }
 }
 
 variable "platform_name" {
   type        = string
   description = "The name of the platform."
+  default     = ""
 
   validation {
     condition     = can(regex("^[a-z0-9]{2,20}$", var.platform_name))
@@ -33,6 +34,7 @@ variable "workload_name" {
 variable "environment" {
   type        = string
   description = "The deployment environment."
+  default = "test"
 
   validation {
     condition     = contains(["dev", "test", "prod", "staging", "sandbox"], var.environment)

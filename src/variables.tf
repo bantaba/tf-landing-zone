@@ -84,6 +84,10 @@ variable "platform_hub" {
   }
 }
 
+locals {
+  environment = "${terraform.workspace}"
+}
+
 variable "default_tags" {
   description = "Tags to apply to the resource group"
   type        = map(string)
