@@ -1,7 +1,7 @@
 module "naming" {
   source        = "../../../common/naming"
   prefix        = "vpn"
-  platform_name = var.d
+  platform_name = ""
   workload_name = var.name
   environment   = var.environment
   region        = var.location

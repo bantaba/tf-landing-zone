@@ -14,7 +14,6 @@ resource "azurerm_virtual_network_gateway" "vpn_gateway" {
   type                = "Vpn"
 
   active_active = false
-  bgp_enabled   = true
 
   ip_configuration {
     name                 = "default"

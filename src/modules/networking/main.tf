@@ -55,7 +55,6 @@ resource "azurerm_subnet" "spoke_iaas_internal" {
   resource_group_name  = var.spoke_iaas_rg_name
   virtual_network_name = azurerm_virtual_network.spoke_iaas.name
   address_prefixes     = ["10.1.0.0/24"]
-  route_table_id       = azurerm_route_table.spoke_rt.id
 }
 
 
