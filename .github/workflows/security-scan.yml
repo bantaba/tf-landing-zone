@@ -1,0 +1,50 @@
+name: security scan
+
+on:
+  workflow_dispatch:
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.7.0"
+
+      - name: Terraform Format Check
+        run: terraform fmt -check
+
+      - name: Run TFLint
+        uses: terraform-tools/tflint-action@v2
+        with:
+          args: "-f sarif"
+          output: "results/tflint.sarif"
+
+      - name: Run Checkov
+        uses: bridgecrewsecurity/checkov-action@master
+        with:
+          # Outputting results in SARIF format for GitHub Security Tab
+          soft_fail: true
+          framework_specific: true
+          output_format: sarif
+          output_file: results/checkov.sarif
+
+      - name: Upload TFLint SARIF results
+        uses: github/codeql-action/upload-sarif@v2
+        with:
+          sarif_file: results/tflint.sarif
+          category: lint
+
+      - name: Upload Checkov SARIF results
+        uses: github/codeql-action/upload-sarif@v2
+        with:
+          sarif_file: results/checkov.sarif
+          category: security
+          
