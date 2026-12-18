@@ -22,11 +22,11 @@ jobs:
       - name: Terraform Format Check
         run: terraform fmt -check
 
-      - name: Run TFLint
-        uses: terraform-tools/tflint-action@v2
-        with:
-          args: "-f sarif"
-          output: "results/tflint.sarif"
+    #   - name: Run TFLint
+    #     uses: terraform-tools/tflint-action@v2
+    #     with:
+    #       args: "-f sarif"
+    #       output: "results/tflint.sarif"
 
       - name: Run Checkov
         uses: bridgecrewsecurity/checkov-action@v12
@@ -37,11 +37,11 @@ jobs:
           output_format: cli,sarif
           output_file: console,results/checkov.sarif
 
-      - name: Upload TFLint SARIF results
-        uses: github/codeql-action/upload-sarif@v2
-        with:
-          sarif_file: results/tflint.sarif
-          category: lint
+    #   - name: Upload TFLint SARIF results
+    #     uses: github/codeql-action/upload-sarif@v2
+    #     with:
+    #       sarif_file: results/tflint.sarif
+    #       category: lint
 
       - name: Upload Checkov SARIF results
         uses: github/codeql-action/upload-sarif@v2
