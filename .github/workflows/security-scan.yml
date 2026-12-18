@@ -29,7 +29,7 @@ jobs:
     #       output: "results/tflint.sarif"
 
       - name: Run Checkov
-        uses: bridgecrewsecurity/checkov-action@v12
+        uses: bridgecrewio/checkov-action@v12
         with:
           # Outputting results in SARIF format for GitHub Security Tab
           soft_fail: true
