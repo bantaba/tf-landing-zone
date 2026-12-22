@@ -7,12 +7,12 @@ jobs:
   security-scan:
     runs-on: ubuntu-latest
     permissions:
-      actions: write
+      actions: read
       contents: read
       security-events: write
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Create results directory
         run: mkdir -p results
@@ -23,13 +23,28 @@ jobs:
           terraform_version: "1.7.0"
 
       - name: Terraform Format Check
-        run: terraform fmt -check
+        run: |
+            terraform --version
+            terraform fmt -check -recursive
 
-    #   - name: Run TFLint
-    #     uses: terraform-tools/tflint-action@v2
-    #     with:
-    #       args: "-f sarif"
-    #       output: "results/tflint.sarif"
+      - name: Setup TFLint
+        run: |
+          echo "Installing TFLint..."
+          go build && \
+            cp bin/tflint ~/go/bin/tflint || \
+          # Fallback to brew or manual installation if available
+          curl -sSfL https://raw.githubusercontent.com/terraform-linters/tflint/master/install.sh | sh
+
+      - name: Run tflint
+        run: |
+          echo "Running TFLint..."
+          tflint --recursive || \
+          if [ $? -ne 0 ];
+          then 
+            echo "## :bangbang: TFLint failed.  Check the logs" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "## :white_check_mark: Success! Valid Linting." >> $GITHUB_STEP_SUMMARY
+          fi
 
       - name: Run Checkov
         uses: bridgecrewio/checkov-action@v12
@@ -38,13 +53,7 @@ jobs:
           soft_fail: true
           framework: terraform
           output_format: cli,sarif
-          output_file: console,results/checkov.sarif
-
-    #   - name: Upload TFLint SARIF results
-    #     uses: github/codeql-action/upload-sarif@v4
-    #     with:
-    #       sarif_file: results/tflint.sarif
-    #       category: lint
+          output_file_path: console,results/checkov.sarif
 
       - name: Upload Checkov SARIF results
         uses: github/codeql-action/upload-sarif@v4
